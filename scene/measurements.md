@@ -4,10 +4,10 @@
 
 | # | 问题 | 量到 | 当前 token | 结论 |
 |---|---|---|---|---|
-| 1 | 光比（客厅环境 : 暖灯） | 待测 | `lamp-halo` `#FFC29B` | |
-| 2 | 白墙暗部的 B − R | 待测 | `plaster-shade` `#DCE5EB` | |
-| 3 | 磨砂玻璃 roughness | 待测 | `--nl-glass-bg` alpha .42 | |
-| 4 | 暖灯饱和度上限 | 待测 | `lamp` `#FF7442` | |
+| 1 | 光比（暖灯 : 窗外天光） | 待测 | `amber-halo` `#FFE7BE` | |
+| 2 | 暖光下暗部的 B − R（应为负） | 待测 | `cream-shade` `#E8DBC8` | |
+| 3 | 磨砂玻璃 roughness | 待测 | `backdrop-filter: blur(9px)` | |
+| 4 | 玻璃后蓝的饱和度上限 | 待测 | `sky` `#6BA2C9` | |
 
 ## 环境
 

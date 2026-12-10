@@ -1,85 +1,88 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "color": {
-    "plaster": {
+  "$description": "v0.2：暖为底，蓝为透。全部降饱和、提明度。",
+  "warm": {
+    "pearl": {
       "$type": "color",
-      "$value": "#F2F5F6",
-      "$description": "白墙受北光面。略冷，不是纯白。"
+      "$value": "#FCF8F1",
+      "$description": "受光最亮的面。比纯白暖，几乎不带蓝。"
     },
-    "plaster-shade": {
+    "cream": {
       "$type": "color",
-      "$value": "#DCE5EB",
-      "$description": "白墙暗部。注意是蓝灰，不是中性灰。"
+      "$value": "#F4EADA",
+      "$description": "米色的墙。整套系统的底色，不是白。"
     },
-    "sky-deep": {
+    "cream-shade": {
       "$type": "color",
-      "$value": "#1E5C93",
-      "$description": "秋冬北京的天顶。本系统最深的冷色。"
+      "$value": "#E8DBC8",
+      "$description": "暖光的暗部。注意是暖褐，不是蓝灰。"
     },
-    "sky": {
+    "sand": {
       "$type": "color",
-      "$value": "#4B84B8",
-      "$description": "天空主色。只做渐变与大面积弥散。"
+      "$value": "#DCCBB3",
+      "$description": "分隔线、边框。低对比，不抢戏。"
     },
-    "sky-pale": {
+    "amber": {
       "$type": "color",
-      "$value": "#A9C9E1",
-      "$description": "低空弥散光。灯下模式的 accent。"
+      "$value": "#FFCE86",
+      "$description": "灯芯。偏黄不偏橙——v0.1 的 #FF7442 太橘了。"
     },
-    "frost": {
+    "amber-halo": {
       "$type": "color",
-      "$value": "#BBD1E1",
-      "$description": "门玻璃本体。磨砂、透光不透明。"
-    },
-    "frost-light": {
-      "$type": "color",
-      "$value": "#D7E4EE",
-      "$description": "玻璃靠光一侧的亮线。"
-    },
-    "handle": {
-      "$type": "color",
-      "$value": "#24548B",
-      "$description": "亚克力把手。全系统唯一允许的实心蓝。"
-    },
-    "lamp": {
-      "$type": "color",
-      "$value": "#FF7442",
-      "$description": "暖灯芯。只做前景、只做焦点，不做底色。"
-    },
-    "lamp-halo": {
-      "$type": "color",
-      "$value": "#FFC29B",
-      "$description": "灯晕 / 打在皮肤上的颜色。"
+      "$value": "#FFE7BE",
+      "$description": "灯晕，以及暖光铺在墙面上的颜色。"
     },
     "ember": {
       "$type": "color",
-      "$value": "#C4471E",
-      "$description": "暖灯的暗端。暖色需要当文字或深底时的降级色（对比度 4.5:1）。"
+      "$value": "#9E611F",
+      "$description": "暖的深端。做文字时用它，不用 amber（对 cream 4.21:1）。"
     },
     "wood": {
       "$type": "color",
-      "$value": "#C19B6C",
-      "$description": "旧木门。唯一的暖中性，冷与暖之间的过渡者。"
+      "$value": "#C09A6E",
+      "$description": "旧木门受光面。"
     },
     "wood-shade": {
       "$type": "color",
-      "$value": "#8E6B45",
-      "$description": "木门暗部 / 门缝。"
+      "$value": "#7E5B3C",
+      "$description": "门的暗部、门缝。"
     },
-    "ink": {
+    "bark": {
       "$type": "color",
-      "$value": "#17222C",
-      "$description": "冷黑。取代 #000。"
+      "$value": "#3A3128",
+      "$description": "暖黑。正文色。取代 ink。"
+    }
+  },
+  "cool": {
+    "frost": {
+      "$type": "color",
+      "$value": "#E4EFF4",
+      "$description": "磨砂玻璃本体——几乎是白的，只一点点蓝。"
     },
-    "night": {
+    "ice": {
       "$type": "color",
-      "$value": "#0D1720",
-      "$description": "灯下模式的底。深蓝黑，不是黑。"
+      "$value": "#C9DFEC",
+      "$description": "玻璃边缘、选中底色。"
     },
-    "night-raised": {
+    "sky-pale": {
       "$type": "color",
-      "$value": "#16232E",
-      "$description": "灯下模式的卡片面。"
+      "$value": "#A9CBDF",
+      "$description": "低空弥散。"
+    },
+    "sky": {
+      "$type": "color",
+      "$value": "#6BA2C9",
+      "$description": "玻璃后面的那块蓝。它是被看的东西，不是颜料。"
+    },
+    "sky-deep": {
+      "$type": "color",
+      "$value": "#31648B",
+      "$description": "深空。在米色底上做链接与强调（对 cream 5.30:1）。"
+    },
+    "handle": {
+      "$type": "color",
+      "$value": "#2A6089",
+      "$description": "亚克力把手。唯一允许的实心深蓝。"
     }
   }
 }

@@ -1,94 +1,130 @@
-/* North Light — tokens v0.1
- * primitives 只有原始色；semantic 才给组件用。
- * 切换模式：<html data-mode="lamp">
+/* North Light — tokens v0.2
+ * 暖为底，蓝为透。
+ * 默认 = lamp（灯下：暖环境 + 一块透蓝）。切 day 用 <html data-mode="day">。
+ *
+ * v0.1 的两条判断是错的，已撤回：
+ *   ✗ 「暖色不许做背景」—— 灯下模式暖色就是背景
+ *   ✗ 「阴影是蓝的」   —— 暖房里阴影是暖褐，不是蓝
+ * 活下来的是更抽象的那条：阴影永远继承环境色，从不中性、从不黑。
  */
 
 :root {
-  /* ---------- primitives ---------- */
-  --nl-plaster: #f2f5f6;
-  --nl-plaster-shade: #dce5eb;
-  --nl-sky-deep: #1e5c93;
-  --nl-sky: #4b84b8;
-  --nl-sky-pale: #a9c9e1;
-  --nl-frost: #bbd1e1;
-  --nl-frost-light: #d7e4ee;
-  --nl-handle: #24548b;
-  --nl-lamp: #ff7442;
-  --nl-lamp-halo: #ffc29b;
-  --nl-ember: #c4471e;
-  --nl-wood: #c19b6c;
-  --nl-wood-shade: #8e6b45;
-  --nl-ink: #17222c;
-  --nl-night: #0d1720;
-  --nl-night-raised: #16232e;
+  /* ---------- warm：环境 ---------- */
+  --nl-pearl: #fcf8f1;
+  --nl-cream: #f4eada;
+  --nl-cream-shade: #e8dbc8;
+  --nl-sand: #dccbb3;
+  --nl-amber: #ffce86;
+  --nl-amber-halo: #ffe7be;
+  --nl-ember: #9e611f;
+  --nl-wood: #c09a6e;
+  --nl-wood-shade: #7e5b3c;
+  --nl-bark: #3a3128;
 
-  /* 阴影用 RGB 三通道，便于配 alpha */
-  --nl-shadow-rgb: 30 92 147;
+  /* ---------- cool：只有透过玻璃才出现 ---------- */
+  --nl-frost: #e4eff4;
+  --nl-ice: #c9dfec;
+  --nl-sky-pale: #a9cbdf;
+  --nl-sky: #6ba2c9;
+  --nl-sky-deep: #3f7ba6;
+  --nl-handle: #2a6089;
 
-  /* ---------- semantic: light（白天） ---------- */
-  --nl-bg: var(--nl-plaster);
-  --nl-bg-sunken: var(--nl-plaster-shade);
-  --nl-surface: #fafcfd;
-  --nl-fg: var(--nl-ink);
-  --nl-fg-muted: #566b7a;
-  --nl-line: #c9d6df;
-  --nl-accent: var(--nl-handle);
-  --nl-accent-soft: var(--nl-frost);
-  --nl-focus: var(--nl-lamp);
-  --nl-glass-bg: rgba(187, 209, 225, 0.42);
-  --nl-glass-line: rgba(255, 255, 255, 0.65);
+  /* ---------- semantic：lamp（默认，灯下） ---------- */
+  --nl-bg: var(--nl-cream);
+  --nl-bg-sunken: var(--nl-cream-shade);
+  --nl-surface: var(--nl-pearl);
+  --nl-fg: var(--nl-bark);
+  --nl-fg-muted: #6a5a47;
+  --nl-line: var(--nl-sand);
+  --nl-accent: #31648b;
+  --nl-accent-soft: var(--nl-ice);
+  --nl-glow: var(--nl-amber);
+  --nl-focus: #31648b;
+  --nl-shadow-rgb: 126 96 60;      /* 暖褐，不是黑 */
+  --nl-glass-bg: rgba(255, 255, 255, 0.34);
+  --nl-glass-line: rgba(255, 255, 255, 0.90);
 
-  /* 常亮，不随模式变 */
+  /* ---------- 不随模式变 ---------- */
   --nl-radius: 10px;
-  --nl-pane-ratio: 6.5; /* 门玻璃的竖条比例 1 : 6.5 */
+  --nl-pane-ratio: 6.5;
 }
 
-[data-mode="lamp"] {
-  --nl-bg: var(--nl-night);
-  --nl-bg-sunken: #0a1119;
-  --nl-surface: var(--nl-night-raised);
-  --nl-fg: #e8eff5;
-  --nl-fg-muted: #8fa3b2;
-  --nl-line: #24333f;
-  --nl-accent: var(--nl-sky-pale);
-  --nl-accent-soft: var(--nl-sky);
-  --nl-focus: var(--nl-lamp-halo);
-  --nl-glass-bg: rgba(169, 201, 225, 0.1);
-  --nl-glass-line: rgba(215, 228, 238, 0.18);
-  --nl-shadow-rgb: 6 14 24;
+[data-mode="day"] {
+  --nl-bg: #eff4f7;
+  --nl-bg-sunken: #e3ebf0;
+  --nl-surface: #fafcfd;
+  --nl-fg: #212b33;
+  --nl-fg-muted: #5b6d7a;
+  --nl-line: #cfdce4;
+  --nl-accent: var(--nl-handle);
+  --nl-accent-soft: var(--nl-ice);
+  --nl-glow: var(--nl-amber);
+  --nl-focus: var(--nl-ember);
+  --nl-shadow-rgb: 60 92 120;
+  --nl-glass-bg: rgba(228, 239, 244, 0.38);
+  --nl-glass-line: rgba(255, 255, 255, 0.75);
 }
 
-/* ---------- 三个可复用的配方 ---------- */
+/* ==========================================================
+   配方
+   ========================================================== */
 
-/* 玻璃：必须三件套同时出现 */
+/* 玻璃：三件套缺一不可 —— 半透明底 + 模糊 + 一道亮边。
+ * 关键在于「底」：玻璃自己不蓝，蓝是它后面那层被模糊掉的东西。
+ */
 .nl-glass {
   background: var(--nl-glass-bg);
-  -webkit-backdrop-filter: blur(14px) saturate(115%);
-  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(112%);
+  backdrop-filter: blur(14px) saturate(112%);
   border: 1px solid var(--nl-glass-line);
 }
 
-/* 阴影：永远是蓝的 */
-.nl-shadow {
-  box-shadow: 0 8px 24px rgb(var(--nl-shadow-rgb) / 0.1);
+/* 暖：光的铺陈。大面积、低对比、没有形状。
+ * 这是 v0.1 缺的那一层 —— 暖不该是一块色，该是一片渐弱。
+ */
+.nl-glow {
+  background: radial-gradient(
+    72% 60% at 50% 42%,
+    var(--nl-amber-halo) 0%,
+    color-mix(in oklab, var(--nl-amber-halo) 55%, transparent) 38%,
+    transparent 72%
+  );
 }
 
-/* 窗的方向：冷光从上方（北）来，暖在下方远处。所有「有光源」的场合沿用。 */
+/* 阴影：继承环境色 */
+.nl-shadow {
+  box-shadow: 0 8px 26px rgb(var(--nl-shadow-rgb) / 0.11);
+}
+
+/* 窗：蓝只在玻璃后面。不要单独用它当背景。 */
 .nl-window {
-  background:
-    radial-gradient(
-      120% 90% at 55% -15%,
-      var(--nl-sky) 0%,
-      var(--nl-sky-pale) 34%,
-      var(--nl-plaster) 68%
-    ),
-    var(--nl-plaster);
+  background: radial-gradient(
+    88% 74% at 50% 8%,
+    var(--nl-sky-deep) 0%,
+    var(--nl-sky) 30%,
+    var(--nl-sky-pale) 58%,
+    var(--nl-frost) 84%
+  );
+}
+
+/* 门玻璃：一个竖条。这是整套系统的母题。 */
+.nl-pane {
+  aspect-ratio: 1 / var(--nl-pane-ratio);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--nl-glass-line);
+}
+.nl-pane > .nl-glass {
+  position: absolute;
+  inset: 0;
+  border: 0;
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .nl-glass {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: var(--nl-plaster-shade);
+    background: var(--nl-frost);
   }
 }
