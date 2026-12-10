@@ -1,0 +1,32 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "两种模式是同一间屋子的两个时刻，不是正负片。",
+  "light": {
+    "bg": { "$type": "color", "$value": "{color.plaster}" },
+    "bg-sunken": { "$type": "color", "$value": "{color.plaster-shade}" },
+    "surface": { "$type": "color", "$value": "#FAFCFD" },
+    "fg": { "$type": "color", "$value": "{color.ink}" },
+    "fg-muted": { "$type": "color", "$value": "#566B7A" },
+    "line": { "$type": "color", "$value": "#C9D6DF" },
+    "accent": { "$type": "color", "$value": "{color.handle}" },
+    "accent-soft": { "$type": "color", "$value": "{color.frost}" },
+    "focus": { "$type": "color", "$value": "{color.lamp}" },
+    "shadow": { "$type": "color", "$value": "rgb(30 92 147)" },
+    "glass-bg": { "$type": "color", "$value": "rgba(187, 209, 225, 0.42)" },
+    "glass-line": { "$type": "color", "$value": "rgba(255, 255, 255, 0.65)" }
+  },
+  "lamp": {
+    "bg": { "$type": "color", "$value": "{color.night}" },
+    "bg-sunken": { "$type": "color", "$value": "#0A1119" },
+    "surface": { "$type": "color", "$value": "{color.night-raised}" },
+    "fg": { "$type": "color", "$value": "#E8EFF5" },
+    "fg-muted": { "$type": "color", "$value": "#8FA3B2" },
+    "line": { "$type": "color", "$value": "#24333F" },
+    "accent": { "$type": "color", "$value": "{color.sky-pale}" },
+    "accent-soft": { "$type": "color", "$value": "{color.sky}" },
+    "focus": { "$type": "color", "$value": "{color.lamp-halo}" },
+    "shadow": { "$type": "color", "$value": "rgb(6 14 24)" },
+    "glass-bg": { "$type": "color", "$value": "rgba(169, 201, 225, 0.10)" },
+    "glass-line": { "$type": "color", "$value": "rgba(215, 228, 238, 0.18)" }
+  }
+}

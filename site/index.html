@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Light · 北窗光</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    background: var(--nl-bg);
+    color: var(--nl-fg);
+    font: 15px/1.7 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    transition: background .5s ease, color .5s ease;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 56px 28px 140px; }
+
+  h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 6px; font-weight: 600; }
+  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+       color: var(--nl-fg-muted); font-weight: 600; margin: 64px 0 18px; }
+  p { margin: 0 0 1em; }
+  .lede { color: var(--nl-fg-muted); font-size: 16px; max-width: 34em; }
+  .sub { font-size: 12px; letter-spacing: .2em; color: var(--nl-fg-muted); text-transform: uppercase; }
+
+  /* 顶部：窗 */
+  .window {
+    border-radius: 4px; height: 260px; margin: 28px 0 0;
+    background:
+      radial-gradient(120% 90% at 55% -15%, var(--nl-sky-deep) 0%, var(--nl-sky) 26%, var(--nl-sky-pale) 52%, var(--nl-plaster) 82%),
+      var(--nl-plaster);
+    box-shadow: 0 20px 60px rgb(var(--nl-shadow-rgb) / .18);
+    position: relative; overflow: hidden;
+  }
+  .window::after {
+    /* 磨砂玻璃的竖条，1 : 6.5 */
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 42px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(187,209,225,.18));
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-left: 1px solid rgba(255,255,255,.7);
+    border-right: 1px solid rgba(255,255,255,.4);
+  }
+
+  /* 色板 */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px; }
+  .sw { border-radius: 3px; padding: 14px 12px 12px; min-height: 108px;
+        display: flex; flex-direction: column; justify-content: flex-end;
+        border: 1px solid var(--nl-line); }
+  .sw b { font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+  .sw span { font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; opacity: .72; }
+
+  /* 卡片 / 玻璃 */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { background: var(--nl-surface); border: 1px solid var(--nl-line);
+          border-radius: var(--nl-radius); padding: 20px;
+          box-shadow: 0 8px 24px rgb(var(--nl-shadow-rgb) / .10); }
+  .glassbox { border-radius: var(--nl-radius); height: 168px; position: relative;
+              background: radial-gradient(110% 130% at 30% 0%, var(--nl-sky) 0%, var(--nl-sky-pale) 45%, var(--nl-plaster) 88%);
+              display: flex; align-items: center; justify-content: center; }
+  .pane { width: 210px; height: 118px; border-radius: 12px;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 12px; color: var(--nl-fg); letter-spacing: .06em; }
+
+  /* 按钮 */
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { font: inherit; font-size: 14px; padding: 9px 18px; border-radius: var(--nl-radius);
+         border: 1px solid transparent; cursor: pointer; transition: filter .2s; }
+  .btn:focus-visible { outline: 2px solid var(--nl-focus); outline-offset: 2px; }
+  .btn-primary { background: var(--nl-lamp); color: var(--nl-ink); font-weight: 600; }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-ghost { background: transparent; color: var(--nl-fg); border-color: var(--nl-line); }
+  .btn-accent { background: var(--nl-accent); color: #fff; }
+
+  /* 尺寸母题 */
+  .ratios { display: flex; gap: 14px; align-items: flex-end; }
+  .bar { background: var(--nl-accent-soft); border: 1px solid var(--nl-glass-line); border-radius: 2px; }
+  .bar.a { width: 22px; height: 143px; }  /* 1 : 6.5 */
+  .bar.b { width: 22px; height: 22px; }
+  .bar.c { width: 66px; height: 143px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--nl-line); }
+  th { font-weight: 600; color: var(--nl-fg-muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em;
+         background: rgb(var(--nl-shadow-rgb) / .07); padding: 1px 5px; border-radius: 3px; }
+
+  /* 模式开关 */
+  .switch { position: fixed; right: 22px; bottom: 22px; z-index: 9;
+            background: var(--nl-surface); border: 1px solid var(--nl-line);
+            border-radius: 999px; padding: 7px; display: flex; gap: 4px;
+            box-shadow: 0 10px 30px rgb(var(--nl-shadow-rgb) / .16); }
+  .switch button { font: inherit; font-size: 12px; padding: 6px 14px; border-radius: 999px;
+                   border: 0; background: transparent; color: var(--nl-fg-muted); cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--nl-accent); color: #fff; }
+  [data-mode="lamp"] .switch button[aria-pressed="true"] { background: var(--nl-lamp); color: var(--nl-ink); }
+
+  /* 灯 */
+  .lampglow { width: 100%; height: 130px; border-radius: var(--nl-radius);
+              background: radial-gradient(60% 90% at 50% 110%, var(--nl-lamp) 0%, var(--nl-lamp-halo) 42%, transparent 78%);
+              border: 1px solid var(--nl-line); }
+
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="sub">North Light · v0.1</div>
+  <h1>北窗光</h1>
+  <p class="lede">一个朝北的客厅，一整扇窗，一面把自己变成反光板的白墙，和冬天洗澡时那盏暖灯。这套配色是那间屋子的光的记录。</p>
+
+  <div class="window" role="img" aria-label="北窗光，中央一条磨砂玻璃竖条"></div>
+
+  <h2>三条原则</h2>
+  <table>
+    <tr><th>原则</th><th>违规判断</th></tr>
+    <tr><td>冷光是空间，暖光是焦点</td><td>暖色像素占比 &gt; 10%，或暖色做了背景</td></tr>
+    <tr><td>蓝不是颜料，是透光</td><td>蓝色实心填充且面积 &gt; 200px²（<code>handle</code> 除外）</td></tr>
+    <tr><td>阴影是蓝的，黑色不存在</td><td>出现纯黑或中性灰，或灰的 B−R &lt; 8</td></tr>
+  </table>
+
+  <h2>原始色</h2>
+  <div class="swatches" id="sw"></div>
+
+  <h2>两种光</h2>
+  <div class="grid2">
+    <div class="card">
+      <div style="font-weight:600;margin-bottom:4px">白天</div>
+      <p style="color:var(--nl-fg-muted);font-size:13px;margin:0">天光是主光。冷色围合，暖色只做焦点。</p>
+    </div>
+    <div class="card">
+      <div style="font-weight:600;margin-bottom:4px">灯下</div>
+      <p style="color:var(--nl-fg-muted);font-size:13px;margin:0">暖灯是主光。冷色退成轮廓，像夜里从亮着的屋里看窗外。</p>
+    </div>
+  </div>
+  <p style="margin-top:14px"><span class="sub">注意</span> 这不是反色，是把主光换了一盏。</p>
+
+  <h2>玻璃</h2>
+  <div class="grid2">
+    <div class="glassbox">
+      <div class="pane nl-glass">磨砂，透光不透明</div>
+    </div>
+    <div class="glassbox">
+      <div class="pane nl-glass" style="backdrop-filter: blur(3px) saturate(105%); -webkit-backdrop-filter: blur(3px) saturate(105%);">雾度不足 → 变成玻璃砖</div>
+    </div>
+  </div>
+  <p style="margin-top:14px;color:var(--nl-fg-muted);font-size:13px">左边是对的：看得见光，看不清形状。</p>
+
+  <h2>光</h2>
+  <div class="lampglow"></div>
+
+  <h2>组件</h2>
+  <div class="card">
+    <p style="margin-top:0">主按钮是暖的——因为它要在冷色空间里当那个「被看见的东西」。字用冷黑，不用白：白字在 <code>#FF7442</code> 上对比度只有 2.7:1。</p>
+    <div class="btns">
+      <button class="btn btn-primary">开始</button>
+      <button class="btn btn-ghost">取消</button>
+      <button class="btn btn-accent">链接</button>
+    </div>
+  </div>
+
+  <h2>尺寸母题</h2>
+  <div class="ratios">
+    <div class="bar a"></div>
+    <div class="bar b"></div>
+    <div class="bar c"></div>
+  </div>
+  <p style="margin-top:14px;color:var(--nl-fg-muted);font-size:13px">左：门玻璃的 1 : 6.5 竖条。图标容器、导航高亮、分隔线都从这个比例来。</p>
+
+  <h2>待校准</h2>
+  <table>
+    <tr><th>#</th><th>问题</th><th>状态</th></tr>
+    <tr><td>1</td><td>客厅环境光 : 暖灯 光比</td><td>待测</td></tr>
+    <tr><td>2</td><td>白墙暗部蓝偏（B−R）</td><td>待测</td></tr>
+    <tr><td>3</td><td>磨砂玻璃 roughness</td><td>待测</td></tr>
+    <tr><td>4</td><td>暖灯饱和度上限</td><td>待测</td></tr>
+  </table>
+
+</div>
+
+<div class="switch" role="group" aria-label="光照模式">
+  <button data-set="light" aria-pressed="true">白天</button>
+  <button data-set="lamp" aria-pressed="false">灯下</button>
+</div>
+
+<script>
+  const P = [
+    ["plaster", "白墙受光", "#f2f5f6"],
+    ["plaster-shade", "白墙暗部", "#dce5eb"],
+    ["sky-deep", "天顶", "#1e5c93"],
+    ["sky", "天空", "#4b84b8"],
+    ["sky-pale", "低空弥散", "#a9c9e1"],
+    ["frost", "磨砂玻璃", "#bbd1e1"],
+    ["handle", "亚克力把手", "#24548b"],
+    ["lamp", "暖灯", "#ff7442"],
+    ["lamp-halo", "灯晕", "#ffc29b"],
+    ["ember", "灯暗端", "#c4471e"],
+    ["wood", "旧木门", "#c19b6c"],
+    ["ink", "冷黑", "#17222c"],
+    ["night", "灯下底", "#0d1720"],
+  ];
+  const lum = h => {
+    const c = [1,3,5].map(i => parseInt(h.substr(i,2),16)/255)
+      .map(v => v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4);
+    return .2126*c[0] + .7152*c[1] + .0722*c[2];
+  };
+  document.getElementById('sw').innerHTML = P.map(([n, cn, h]) =>
+    `<div class="sw" style="background:${h};color:${lum(h) > .32 ? '#17222c' : '#f2f5f6'}">
+      <b>${n}</b><span>${h}</span><span style="opacity:.55">${cn}</span>
+    </div>`).join('');
+
+  document.querySelectorAll('.switch button').forEach(b => {
+    b.onclick = () => {
+      document.documentElement.dataset.mode = b.dataset.set;
+      document.querySelectorAll('.switch button').forEach(x =>
+        x.setAttribute('aria-pressed', String(x === b)));
+      try { localStorage.setItem('nl-mode', b.dataset.set); } catch (e) {}
+    };
+  });
+  try {
+    const m = localStorage.getItem('nl-mode');
+    if (m) document.querySelector(`.switch button[data-set="${m}"]`).click();
+  } catch (e) {}
+</script>
+</body>
+</html>

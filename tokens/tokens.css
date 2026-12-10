@@ -1,0 +1,94 @@
+/* North Light — tokens v0.1
+ * primitives 只有原始色；semantic 才给组件用。
+ * 切换模式：<html data-mode="lamp">
+ */
+
+:root {
+  /* ---------- primitives ---------- */
+  --nl-plaster: #f2f5f6;
+  --nl-plaster-shade: #dce5eb;
+  --nl-sky-deep: #1e5c93;
+  --nl-sky: #4b84b8;
+  --nl-sky-pale: #a9c9e1;
+  --nl-frost: #bbd1e1;
+  --nl-frost-light: #d7e4ee;
+  --nl-handle: #24548b;
+  --nl-lamp: #ff7442;
+  --nl-lamp-halo: #ffc29b;
+  --nl-ember: #c4471e;
+  --nl-wood: #c19b6c;
+  --nl-wood-shade: #8e6b45;
+  --nl-ink: #17222c;
+  --nl-night: #0d1720;
+  --nl-night-raised: #16232e;
+
+  /* 阴影用 RGB 三通道，便于配 alpha */
+  --nl-shadow-rgb: 30 92 147;
+
+  /* ---------- semantic: light（白天） ---------- */
+  --nl-bg: var(--nl-plaster);
+  --nl-bg-sunken: var(--nl-plaster-shade);
+  --nl-surface: #fafcfd;
+  --nl-fg: var(--nl-ink);
+  --nl-fg-muted: #566b7a;
+  --nl-line: #c9d6df;
+  --nl-accent: var(--nl-handle);
+  --nl-accent-soft: var(--nl-frost);
+  --nl-focus: var(--nl-lamp);
+  --nl-glass-bg: rgba(187, 209, 225, 0.42);
+  --nl-glass-line: rgba(255, 255, 255, 0.65);
+
+  /* 常亮，不随模式变 */
+  --nl-radius: 10px;
+  --nl-pane-ratio: 6.5; /* 门玻璃的竖条比例 1 : 6.5 */
+}
+
+[data-mode="lamp"] {
+  --nl-bg: var(--nl-night);
+  --nl-bg-sunken: #0a1119;
+  --nl-surface: var(--nl-night-raised);
+  --nl-fg: #e8eff5;
+  --nl-fg-muted: #8fa3b2;
+  --nl-line: #24333f;
+  --nl-accent: var(--nl-sky-pale);
+  --nl-accent-soft: var(--nl-sky);
+  --nl-focus: var(--nl-lamp-halo);
+  --nl-glass-bg: rgba(169, 201, 225, 0.1);
+  --nl-glass-line: rgba(215, 228, 238, 0.18);
+  --nl-shadow-rgb: 6 14 24;
+}
+
+/* ---------- 三个可复用的配方 ---------- */
+
+/* 玻璃：必须三件套同时出现 */
+.nl-glass {
+  background: var(--nl-glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+  border: 1px solid var(--nl-glass-line);
+}
+
+/* 阴影：永远是蓝的 */
+.nl-shadow {
+  box-shadow: 0 8px 24px rgb(var(--nl-shadow-rgb) / 0.1);
+}
+
+/* 窗的方向：冷光从上方（北）来，暖在下方远处。所有「有光源」的场合沿用。 */
+.nl-window {
+  background:
+    radial-gradient(
+      120% 90% at 55% -15%,
+      var(--nl-sky) 0%,
+      var(--nl-sky-pale) 34%,
+      var(--nl-plaster) 68%
+    ),
+    var(--nl-plaster);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nl-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--nl-plaster-shade);
+  }
+}
