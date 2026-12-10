@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1000" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="960" height="1000" fill="#FBFAF6"/>
+<text x="48" y="52" font-size="26" fill="#2E2A24" font-weight="600">North Light · 垂直剖面</text>
+<text x="48" y="78" font-size="14" fill="#8A8172">A：过厕所门　B：过客厅　单位 m　南 ← → 北</text>
+<text x="48" y="118" font-size="15" fill="#2E2A24" font-weight="600">A — 过厕所门（x = -2.43），门朝南</text>
+<rect x="210.0" y="400.0" width="607.2" height="13.2" fill="#E9DCC4" stroke="#2E2A24" stroke-width="1.2"/>
+<rect x="223.2" y="136.0" width="99.0" height="264.0" fill="#EFE3C9" stroke="none" stroke-width="0.0"/>
+<rect x="322.2" y="147.0" width="209.0" height="253.0" fill="#F8EDD4" stroke="none" stroke-width="0.0"/>
+<rect x="531.2" y="136.0" width="286.0" height="264.0" fill="#E9DCC4" stroke="none" stroke-width="0.0"/>
+<rect x="223.2" y="122.8" width="99.0" height="13.2" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="322.2" y="133.8" width="209.0" height="13.2" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="531.2" y="122.8" width="286.0" height="13.2" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="309.0" y="147.0" width="13.2" height="253.0" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="518.0" y="136.0" width="13.2" height="264.0" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="817.2" y="136.0" width="13.2" height="264.0" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="316.7" y="290.0" width="4.4" height="108.7" fill="#F7F3EC" stroke="#2E2A24" stroke-width="1.2"/>
+<rect x="316.7" y="180.0" width="4.4" height="15.4" fill="#F7F3EC" stroke="#2E2A24" stroke-width="1.2"/>
+<rect x="316.7" y="195.4" width="4.4" height="94.6" fill="#B4D2E4" stroke="#8FB6CD" stroke-width="1.4"/>
+<path d="M 492.7 173.4 L 322.2 397.8 L 652.2 397.8 Z" fill="#FFD9A0" opacity="0.18"/>
+<circle cx="492.7" cy="173.4" r="9" fill="#FFE0A8" stroke="#C98A2E" stroke-width="1.6"/>
+<line x1="210.0" y1="147.0" x2="800.7" y2="147.0" stroke="#B9B0A0" stroke-width="0.9" stroke-dasharray="4 4"/>
+<text x="806.7" y="151.0" font-size="11" fill="#8A8172">2.30 厕所净高</text>
+<line x1="210.0" y1="180.0" x2="800.7" y2="180.0" stroke="#B9B0A0" stroke-width="0.9" stroke-dasharray="4 4"/>
+<text x="806.7" y="184.0" font-size="11" fill="#8A8172">2.00 门高</text>
+<line x1="210.0" y1="195.4" x2="800.7" y2="195.4" stroke="#B9B0A0" stroke-width="0.9" stroke-dasharray="4 4"/>
+<text x="806.7" y="199.4" font-size="11" fill="#8A8172">1.86 玻璃上沿</text>
+<line x1="210.0" y1="290.0" x2="800.7" y2="290.0" stroke="#B9B0A0" stroke-width="0.9" stroke-dasharray="4 4"/>
+<text x="806.7" y="294.0" font-size="11" fill="#8A8172">1.00 玻璃下沿</text>
+<text x="272.7" y="339.5" font-size="13" fill="#2E2A24" text-anchor="middle" font-weight="500">玄关</text>
+<text x="421.2" y="339.5" font-size="13" fill="#2E2A24" text-anchor="middle" font-weight="500">厕所</text>
+<text x="668.7" y="339.5" font-size="13" fill="#2E2A24" text-anchor="middle" font-weight="500">厨房</text>
+<text x="320.0" y="122.8" font-size="12" fill="#8A8172">玻璃朝南 → 正对玄关（暗）</text>
+<text x="48" y="480" font-size="15" fill="#2E2A24" font-weight="600">B — 过客厅（x = 0），朝北的大窗</text>
+<rect x="210.0" y="900.0" width="607.2" height="13.2" fill="#EFE3C9" stroke="#2E2A24" stroke-width="1.2"/>
+<rect x="223.2" y="603.0" width="594.0" height="297.0" fill="#EFE3C9" stroke="none" stroke-width="0.0"/>
+<rect x="223.2" y="589.8" width="594.0" height="13.2" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="210.0" y="603.0" width="13.2" height="297.0" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="817.2" y="817.5" width="13.2" height="82.5" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="817.2" y="603.0" width="13.2" height="38.5" fill="#2E2A24" stroke="none" stroke-width="0.0"/>
+<rect x="819.4" y="641.5" width="7.7" height="176.0" fill="#F4FBFF" stroke="#8FB6CD" stroke-width="1.2"/>
+<path d="M 817.2 641.5 L 817.2 817.5 L 272.7 897.8 L 272.7 779.0 Z" fill="#CFE4F0" opacity="0.26"/>
+<path d="M 236.4 817.5 L 236.4 669.0 L 366.2 746.0 Z" fill="#CFE4F0" opacity="0.16"/>
+<line x1="210.0" y1="603.0" x2="800.7" y2="603.0" stroke="#B9B0A0" stroke-width="0.9" stroke-dasharray="4 4"/>
+<text x="806.7" y="607.0" font-size="11" fill="#8A8172">2.70 净高</text>
+<line x1="210.0" y1="641.5" x2="800.7" y2="641.5" stroke="#B9B0A0" stroke-width="0.9" stroke-dasharray="4 4"/>
+<text x="806.7" y="645.5" font-size="11" fill="#8A8172">2.35 窗上沿</text>
+<line x1="210.0" y1="817.5" x2="800.7" y2="817.5" stroke="#B9B0A0" stroke-width="0.9" stroke-dasharray="4 4"/>
+<text x="806.7" y="821.5" font-size="11" fill="#8A8172">0.75 窗台</text>
+<text x="525.7" y="839.5" font-size="13" fill="#2E2A24" text-anchor="middle" font-weight="500">客厅</text>
+<text x="850.2" y="611.8" font-size="12" fill="#8A8172" text-anchor="end">朝北大窗 · 无直射</text>
+<text x="212.2" y="867.0" font-size="12" fill="#8A8172">南墙 · 接天光反弹</text>
+</svg>

@@ -69,7 +69,8 @@ def main():
     setup()
     # 棋盘靶在 hero 图里隐藏
     bpy.data.objects["checker_target"].hide_render = True
-    for cam in ("cam_1_living_day", "cam_2_door_from_living", "cam_3_toilet_out"):
+    for cam in ("cam_1_living_day", "cam_2_hall", "cam_3_wc_out",
+                "cam_4_hall_to_living"):
         for tf in ("AgX", "Standard"):
             render_cam(cam, tf)
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 860" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="960" height="860" fill="#FBFAF6"/>
+<text x="48" y="52" font-size="26" fill="#2E2A24" font-weight="600">North Light · 平面</text>
+<text x="48" y="78" font-size="14" fill="#8A8172">北窗光 / 那间客厅与它的厕所 · 单位 m</text>
+<rect x="660.0" y="230.0" width="250.0" height="540.0" fill="#E8DCC6" stroke="none" stroke-width="0.0" />
+<rect x="300.0" y="230.0" width="360.0" height="540.0" fill="#EFE3C9" stroke="none" stroke-width="0.0" />
+<rect x="175.0" y="230.0" width="125.0" height="260.0" fill="#E9DCC4" stroke="none" stroke-width="0.0" />
+<rect x="175.0" y="490.0" width="125.0" height="190.0" fill="#F8EDD4" stroke="none" stroke-width="0.0" />
+<rect x="50.0" y="680.0" width="250.0" height="90.0" fill="#EFE3C9" stroke="none" stroke-width="0.0" />
+<rect x="163.0" y="218.0" width="27.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="280.0" y="218.0" width="50.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="630.0" y="218.0" width="80.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="870.0" y="218.0" width="52.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="38.0" y="770.0" width="672.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="870.0" y="770.0" width="52.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="163.0" y="218.0" width="12.0" height="474.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="38.0" y="750.0" width="12.0" height="32.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="38.0" y="680.0" width="12.0" height="20.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="910.0" y="218.0" width="12.0" height="564.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="288.0" y="390.0" width="12.0" height="290.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="288.0" y="230.0" width="12.0" height="80.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="163.0" y="490.0" width="137.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="163.0" y="680.0" width="43.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="270.0" y="680.0" width="30.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="38.0" y="680.0" width="137.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="660.0" y="550.0" width="12.0" height="220.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="660.0" y="230.0" width="12.0" height="240.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="672.0" y="538.0" width="238.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="672.0" y="470.0" width="238.0" height="12.0" fill="#2E2A24" stroke="none" stroke-width="0.0" />
+<rect x="190.0" y="224.0" width="90.0" height="12.0" fill="#B4D2E4" opacity="0.92"/>
+<rect x="330.0" y="224.0" width="300.0" height="12.0" fill="#B4D2E4" opacity="0.92"/>
+<rect x="710.0" y="224.0" width="160.0" height="12.0" fill="#B4D2E4" opacity="0.92"/>
+<rect x="710.0" y="764.0" width="160.0" height="12.0" fill="#B4D2E4" opacity="0.92"/>
+<line x1="480.0" y1="224.0" x2="480.0" y2="236.0" stroke="#8FB6CD" stroke-width="3"/>
+<line x1="206.0" y1="680.0" x2="270.0" y2="680.0" stroke="#2E2A24" stroke-width="2.4"/><path d="M 270.0 680.0 A 64.0 64.0 0 0 0 222.6 741.8" fill="none" stroke="#2E2A24" stroke-width="1.1" opacity="0.45"/>
+<line x1="300.0" y1="310.0" x2="300.0" y2="390.0" stroke="#2E2A24" stroke-width="2.4"/><path d="M 300.0 390.0 A 80.0 80.0 0 0 0 221.2 323.9" fill="none" stroke="#2E2A24" stroke-width="1.1" opacity="0.45"/>
+<line x1="660.0" y1="550.0" x2="660.0" y2="470.0" stroke="#2E2A24" stroke-width="2.4"/><path d="M 660.0 470.0 A 80.0 80.0 0 0 0 581.2 536.1" fill="none" stroke="#2E2A24" stroke-width="1.1" opacity="0.45"/>
+<line x1="50.0" y1="700.0" x2="50.0" y2="650.0" stroke="#2E2A24" stroke-width="2.4"/><path d="M 50.0 650.0 A 50.0 50.0 0 0 0 99.2 691.3" fill="none" stroke="#2E2A24" stroke-width="1.1" opacity="0.45"/>
+<circle cx="237.0" cy="680.0" r="4.5" fill="#B4D2E4" stroke="#8FB6CD" stroke-width="1.2"/>
+<text x="480.0" y="550.0" font-size="19" fill="#2E2A24" font-weight="600" text-anchor="middle">客厅</text>
+<text x="480.0" y="592.0" font-size="12" fill="#8A8172" font-weight="400" text-anchor="middle">3.6 × 5.4</text>
+<text x="237.5" y="365.0" font-size="15" fill="#2E2A24" font-weight="600" text-anchor="middle">厨房</text>
+<text x="237.5" y="402.0" font-size="11" fill="#8A8172" font-weight="400" text-anchor="middle">1.25 × 2.6</text>
+<text x="237.5" y="575.0" font-size="15" fill="#2E2A24" font-weight="600" text-anchor="middle">厕所</text>
+<text x="237.5" y="612.0" font-size="11" fill="#8A8172" font-weight="400" text-anchor="middle">1.25 × 1.9</text>
+<circle cx="240.0" cy="525.0" r="7" fill="#FFE0A8" stroke="#C98A2E" stroke-width="1.4"/>
+<text x="155.0" y="725.0" font-size="13" fill="#2E2A24" font-weight="500" text-anchor="middle">玄关</text>
+<text x="785.0" y="350.0" font-size="15" fill="#2E2A24" font-weight="500" text-anchor="middle">卧室 1</text>
+<text x="785.0" y="615.0" font-size="15" fill="#2E2A24" font-weight="500" text-anchor="middle">卧室 2</text>
+<g transform="translate(880,760)"><line x1="0" y1="34" x2="0" y2="-30" stroke="#2E2A24" stroke-width="2"/><path d="M 0 -34 L -7 -22 L 7 -22 Z" fill="#2E2A24"/><text x="0" y="52" font-size="14" fill="#2E2A24" text-anchor="middle" font-weight="600">北</text></g>
+<text x="48" y="800" font-size="13" fill="#8A8172">厕所门朝南，正对玄关通道。通道往东敞开接客厅，所以透过门上那块玻璃看到的，是斜着看过去的客厅。</text>
+<text x="48" y="822" font-size="13" fill="#8A8172">蓝条 = 采光面；橙点 = 暖灯位置；弧线 = 门扇开启方向。</text>
+</svg>
