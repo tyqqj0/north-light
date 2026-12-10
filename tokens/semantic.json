@@ -1,6 +1,6 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "$description": "默认是 lamp（灯下、暖、米色）。day 是另一种光，不是反色。",
+  "$description": "默认是 lamp（灯下、暖、米色）。day 是另一种光，不是反色。v0.3 按实测校准。",
   "lamp": {
     "$description": "站在厕所里：暖光是环境，窗外是蓝的。默认模式。",
     "bg": { "$type": "color", "$value": "{warm.cream}" },
@@ -9,28 +9,28 @@
     "fg": { "$type": "color", "$value": "{warm.bark}" },
     "fg-muted": { "$type": "color", "$value": "#6A5A47" },
     "line": { "$type": "color", "$value": "{warm.sand}" },
-    "accent": { "$type": "color", "$value": "#31648B" },
+    "accent": { "$type": "color", "$value": "{cool.ink-blue}", "$description": "墨水蓝：链接、主按钮。不是景观蓝。" },
     "accent-soft": { "$type": "color", "$value": "{cool.ice}" },
     "glow": { "$type": "color", "$value": "{warm.amber}" },
-    "focus": { "$type": "color", "$value": "#31648B" },
+    "focus": { "$type": "color", "$value": "{cool.ink-blue}" },
     "shadow": { "$type": "color", "$value": "rgb(126 96 60)" },
     "glass-bg": { "$type": "color", "$value": "rgba(255, 255, 255, 0.34)" },
     "glass-line": { "$type": "color", "$value": "rgba(255, 255, 255, 0.90)" }
   },
   "day": {
     "$description": "站在客厅里：天光是环境，门后是暖的。",
-    "bg": { "$type": "color", "$value": "#EFF4F7" },
-    "bg-sunken": { "$type": "color", "$value": "#E3EBF0" },
-    "surface": { "$type": "color", "$value": "#FAFCFD" },
+    "bg": { "$type": "color", "$value": "#EAF1F5" },
+    "bg-sunken": { "$type": "color", "$value": "#DCE6EC" },
+    "surface": { "$type": "color", "$value": "#F8FBFC" },
     "fg": { "$type": "color", "$value": "#212B33" },
     "fg-muted": { "$type": "color", "$value": "#5B6D7A" },
-    "line": { "$type": "color", "$value": "#CFDCE4" },
-    "accent": { "$type": "color", "$value": "{cool.handle}" },
+    "line": { "$type": "color", "$value": "#C7D5DE" },
+    "accent": { "$type": "color", "$value": "{cool.ink-blue}" },
     "accent-soft": { "$type": "color", "$value": "{cool.ice}" },
     "glow": { "$type": "color", "$value": "{warm.amber}" },
-    "focus": { "$type": "color", "$value": "#9E611F" },
+    "focus": { "$type": "color", "$value": "{warm.ember}" },
     "shadow": { "$type": "color", "$value": "rgb(60 92 120)" },
-    "glass-bg": { "$type": "color", "$value": "rgba(228, 239, 244, 0.38)" },
+    "glass-bg": { "$type": "color", "$value": "rgba(230, 240, 245, 0.38)" },
     "glass-line": { "$type": "color", "$value": "rgba(255, 255, 255, 0.75)" }
   }
 }

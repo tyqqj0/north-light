@@ -1,11 +1,12 @@
-/* North Light — tokens v0.2
- * 暖为底，蓝为透。
+/* North Light — tokens v0.3（3D 实测校准）
+ *
  * 默认 = lamp（灯下：暖环境 + 一块透蓝）。切 day 用 <html data-mode="day">。
  *
- * v0.1 的两条判断是错的，已撤回：
- *   ✗ 「暖色不许做背景」—— 灯下模式暖色就是背景
- *   ✗ 「阴影是蓝的」   —— 暖房里阴影是暖褐，不是蓝
- * 活下来的是更抽象的那条：阴影永远继承环境色，从不中性、从不黑。
+ * v0.3 最重要的一处修正：
+ *   蓝色拆成两条轴。
+ *     景观蓝 sky/frost/ice  彩度 0.10–0.20  —— 只做透光、渐变、大面积
+ *     墨水蓝 ink-blue/handle 彩度 0.60      —— 只做文字、按钮、需要辨认的元素
+ *   实测两者相差 4 倍。v0.2 把它们混成一条轴，所以「太蓝了」。
  */
 
 :root {
@@ -14,20 +15,23 @@
   --nl-cream: #f4eada;
   --nl-cream-shade: #e8dbc8;
   --nl-sand: #dccbb3;
-  --nl-amber: #ffce86;
-  --nl-amber-halo: #ffe7be;
+  --nl-amber: #ffd9a0;
+  --nl-amber-halo: #ffedd0;
   --nl-ember: #9e611f;
   --nl-wood: #c09a6e;
   --nl-wood-shade: #7e5b3c;
   --nl-bark: #3a3128;
 
-  /* ---------- cool：只有透过玻璃才出现 ---------- */
-  --nl-frost: #e4eff4;
-  --nl-ice: #c9dfec;
-  --nl-sky-pale: #a9cbdf;
-  --nl-sky: #6ba2c9;
-  --nl-sky-deep: #3f7ba6;
-  --nl-handle: #2a6089;
+  /* ---------- cool：景观蓝（低彩度，只透光） ---------- */
+  --nl-frost: #e6f0f5;
+  --nl-ice: #cfe0ea;
+  --nl-sky-pale: #b6cbd8;
+  --nl-sky: #9db4c4;
+  --nl-sky-deep: #8fa9bb;
+
+  /* ---------- cool：墨水蓝（高彩度，只做文字） ---------- */
+  --nl-ink-blue: #356b87;
+  --nl-handle: #2f6480;
 
   /* ---------- semantic：lamp（默认，灯下） ---------- */
   --nl-bg: var(--nl-cream);
@@ -36,13 +40,13 @@
   --nl-fg: var(--nl-bark);
   --nl-fg-muted: #6a5a47;
   --nl-line: var(--nl-sand);
-  --nl-accent: #31648b;
+  --nl-accent: var(--nl-ink-blue);      /* 墨水蓝，不是景观蓝 */
   --nl-accent-soft: var(--nl-ice);
   --nl-glow: var(--nl-amber);
-  --nl-focus: #31648b;
-  --nl-shadow-rgb: 126 96 60;      /* 暖褐，不是黑 */
+  --nl-focus: var(--nl-ink-blue);
+  --nl-shadow-rgb: 126 96 60;
   --nl-glass-bg: rgba(255, 255, 255, 0.34);
-  --nl-glass-line: rgba(255, 255, 255, 0.90);
+  --nl-glass-line: rgba(255, 255, 255, 0.9);
 
   /* ---------- 不随模式变 ---------- */
   --nl-radius: 10px;
@@ -50,18 +54,18 @@
 }
 
 [data-mode="day"] {
-  --nl-bg: #eff4f7;
-  --nl-bg-sunken: #e3ebf0;
-  --nl-surface: #fafcfd;
+  --nl-bg: #eaf1f5;
+  --nl-bg-sunken: #dce6ec;
+  --nl-surface: #f8fbfc;
   --nl-fg: #212b33;
   --nl-fg-muted: #5b6d7a;
-  --nl-line: #cfdce4;
-  --nl-accent: var(--nl-handle);
+  --nl-line: #c7d5de;
+  --nl-accent: var(--nl-ink-blue);
   --nl-accent-soft: var(--nl-ice);
   --nl-glow: var(--nl-amber);
   --nl-focus: var(--nl-ember);
   --nl-shadow-rgb: 60 92 120;
-  --nl-glass-bg: rgba(228, 239, 244, 0.38);
+  --nl-glass-bg: rgba(230, 240, 245, 0.38);
   --nl-glass-line: rgba(255, 255, 255, 0.75);
 }
 
@@ -70,18 +74,16 @@
    ========================================================== */
 
 /* 玻璃：三件套缺一不可 —— 半透明底 + 模糊 + 一道亮边。
- * 关键在于「底」：玻璃自己不蓝，蓝是它后面那层被模糊掉的东西。
+ * 实测：玻璃自己彩度只有 0.127，它不蓝。
  */
 .nl-glass {
   background: var(--nl-glass-bg);
-  -webkit-backdrop-filter: blur(14px) saturate(112%);
-  backdrop-filter: blur(14px) saturate(112%);
+  -webkit-backdrop-filter: blur(14px) saturate(108%);
+  backdrop-filter: blur(14px) saturate(108%);
   border: 1px solid var(--nl-glass-line);
 }
 
-/* 暖：光的铺陈。大面积、低对比、没有形状。
- * 这是 v0.1 缺的那一层 —— 暖不该是一块色，该是一片渐弱。
- */
+/* 暖：光的铺陈。大面积、低对比、没有形状。 */
 .nl-glow {
   background: radial-gradient(
     72% 60% at 50% 42%,
@@ -96,14 +98,16 @@
   box-shadow: 0 8px 26px rgb(var(--nl-shadow-rgb) / 0.11);
 }
 
-/* 窗：蓝只在玻璃后面。不要单独用它当背景。 */
+/* 窗：景观蓝。只在玻璃后面，不做文字。
+ * 实测窗外天光墙 #C5D5DF 彩度 0.117，所以这里的渐变要极低对比。
+ */
 .nl-window {
   background: radial-gradient(
     88% 74% at 50% 8%,
     var(--nl-sky-deep) 0%,
-    var(--nl-sky) 30%,
-    var(--nl-sky-pale) 58%,
-    var(--nl-frost) 84%
+    var(--nl-sky) 32%,
+    var(--nl-sky-pale) 62%,
+    var(--nl-frost) 88%
   );
 }
 

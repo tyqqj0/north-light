@@ -2,5 +2,9 @@
 node_modules/
 *.blend1
 *.blend2
-render/
 *.exr
+
+# 渲染产物与中间文件：需要时重跑 build_scene / measure / render
+scene/renders/
+scene/_fix.py
+scene/_tune.py

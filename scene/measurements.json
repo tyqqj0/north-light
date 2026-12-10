@@ -1,0 +1,118 @@
+{
+  "_meta": {
+    "res": [
+      512,
+      512
+    ],
+    "samples": 512,
+    "view_transform": "Standard",
+    "engine": "Cycles/OPTIX",
+    "method": "single light source per shot, camera aimed at target"
+  },
+  "Q1_cool_ref": {
+    "hex": "#C5D5DF",
+    "rgb": [
+      197,
+      213,
+      223
+    ]
+  },
+  "Q1_warm_ref": {
+    "hex": "#DEB27F",
+    "rgb": [
+      222,
+      178,
+      127
+    ]
+  },
+  "Q1_ratio_warm_over_cool": 0.873,
+  "Q2": {
+    "lit": {
+      "hex": "#D8AD7B",
+      "b_minus_r": -93
+    },
+    "shade": {
+      "hex": "#C69C6D",
+      "b_minus_r": -89
+    },
+    "lit_luma": 178.5,
+    "shade_luma": 161.5,
+    "contrast_ratio": 1.11
+  },
+  "Q4": {
+    "through_glass": {
+      "hex": "#A5B5BD",
+      "rgb": [
+        165,
+        181,
+        189
+      ],
+      "b_minus_r": 24,
+      "chroma": 0.127,
+      "luma": 178.2
+    },
+    "linear_rgb": [
+      0.6471,
+      0.7098,
+      0.7412
+    ],
+    "wood_door": {
+      "hex": "#86582D",
+      "b_minus_r": -89,
+      "chroma": 0.664
+    }
+  },
+  "Q3_glass_haze": {
+    "0.05": {
+      "std": 0.17963,
+      "range": 0.72157,
+      "mean": 0.4955
+    },
+    "0.1": {
+      "std": 0.16155,
+      "range": 0.70065,
+      "mean": 0.5036
+    },
+    "0.15": {
+      "std": 0.13938,
+      "range": 0.66144,
+      "mean": 0.5125
+    },
+    "0.2": {
+      "std": 0.11853,
+      "range": 0.63529,
+      "mean": 0.5222
+    },
+    "0.25": {
+      "std": 0.10265,
+      "range": 0.59869,
+      "mean": 0.5313
+    },
+    "0.3": {
+      "std": 0.09042,
+      "range": 0.51634,
+      "mean": 0.5429
+    },
+    "0.4": {
+      "std": 0.07094,
+      "range": 0.48366,
+      "mean": 0.5709
+    },
+    "0.5": {
+      "std": 0.06008,
+      "range": 0.44444,
+      "mean": 0.5983
+    },
+    "0.65": {
+      "std": 0.0572,
+      "range": 0.47451,
+      "mean": 0.6259
+    },
+    "0.8": {
+      "std": 0.0595,
+      "range": 0.47974,
+      "mean": 0.6302
+    }
+  },
+  "Q3_knee": null
+}

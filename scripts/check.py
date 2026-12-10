@@ -19,6 +19,13 @@ import re
 import sys
 from pathlib import Path
 
+# Windows 控制台默认 GBK，输出 ✓ / ✗ 会 UnicodeEncodeError。
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
 ROOT = Path(__file__).resolve().parent.parent
 SCAN = [p for p in ROOT.rglob("*") if p.suffix in {".css", ".html", ".ts", ".tsx"}]
 SKIP = {"node_modules", "render", ".git"}
