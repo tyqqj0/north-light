@@ -8,3 +8,6 @@ node_modules/
 scene/renders/
 scene/_fix.py
 scene/_tune.py
+
+# ¡Ÿ ±ΩÿÕº
+_*.png
