@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Light · 风格层</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">North Light · Lab 02 · 风格层</p>
+  <h1>先做<em>好看</em>的。</h1>
+  <p class="lead">
+    这一层刻意不管「难不难用」。系统层要克制，风格层要能一眼记住——
+    两件事的标准不一样，硬塞在一起，两边都会做坏。
+  </p>
+  <p class="small">
+    这里允许硬高光、允许浮起、允许喧宾夺主。规矩只有一条：<b>不能直接搬进产品。</b>
+    要用，先在这里挑，再决定它降级成系统层里的哪一种材质。
+  </p>
+
+  <hr class="hr">
+
+  <!-- ═══ 把手蓝 ═══ -->
+  <h2>把手蓝</h2>
+  <span class="small">
+    旧色 H200° S51% L29%——偏青绿，也偏深。你描述的是：更蓝、更浅、没那么绿、
+    饱和度没那么高，但因为料厚所以看着仍然很蓝。三个候选的色相都在 207–208°。
+  </span>
+
+  <div class="blue-grid">
+    <div class="blue-cell" style="--d:#3d6e96; --e:#2f6088">
+      <div class="plastic" style="--d:#3d6e96; --e:#2f6088"></div>
+      <div class="plane" style="--d:#3d6e96"></div>
+      <b>较浅 · 3D6E96</b>
+      <dl>
+        <dt>色相</dt><dd>207°</dd>
+        <dt>饱和</dt><dd>42%</dd>
+        <dt>明度</dt><dd>41%</dd>
+        <dt>白字</dt><dd>5.4 : 1</dd>
+      </dl>
+    </div>
+    <div class="blue-cell">
+      <div class="plastic" style="--d:#34638c; --e:#26557e"></div>
+      <div class="plane" style="--d:#34638c"></div>
+      <b>中间 · 34638C</b>
+      <dl>
+        <dt>色相</dt><dd>208°</dd>
+        <dt>饱和</dt><dd>46%</dd>
+        <dt>明度</dt><dd>38%</dd>
+        <dt>白字</dt><dd>6.4 : 1</dd>
+      </dl>
+    </div>
+    <div class="blue-cell">
+      <div class="plastic" style="--d:#2c5b84; --e:#1e4d76"></div>
+      <div class="plane" style="--d:#2c5b84"></div>
+      <b>较深 · 2C5B84</b>
+      <dl>
+        <dt>色相</dt><dd>208°</dd>
+        <dt>饱和</dt><dd>50%</dd>
+        <dt>明度</dt><dd>35%</dd>
+        <dt>白字</dt><dd>7.2 : 1</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="small" style="margin-top:16px">
+    我推荐<b>中间那个</b>：它的明度和旧的差 9 个百分点，够浅到你不会觉得“深蓝”，
+    又还压得住白字。浅的那个更接近你说的“塑料感”，但白字只剩 5.4。
+  </p>
+
+  <hr class="hr">
+
+  <!-- ═══ 卡片 ═══ -->
+  <h2>卡片</h2>
+  <span class="small">
+    四种做法，都放在同一个舞台上——背后有一条玻璃、一根把手，这样才看得出它透不透。
+    上一版导光板的问题正是：空白处好看，一有东西就糊成一团。
+  </span>
+
+  <div class="cards">
+
+    <div class="cardbox">
+      <div class="stage">
+        <div class="cp-gloss">
+          <div class="k">A · 亮塑料</div>
+          <h3>一层漆</h3>
+          <p>上半截亮到发白，中线以下收暗。那道光有一条清楚的终止线。</p>
+        </div>
+      </div>
+      <div class="cap"><b>亮塑料</b>
+        00 年代最典型的卡面。质感全在那条中线上：它必须存在，而且必须是直的。</div>
+    </div>
+
+    <div class="cardbox">
+      <div class="stage">
+        <div class="cp-milky">
+          <div class="dot"></div>
+          <div class="k">B · 乳白塑料</div>
+          <h3>一块打磨过的板</h3>
+          <p>不透明，但光在表面铺了一层。它不告诉你背后有什么。</p>
+        </div>
+      </div>
+      <div class="cap"><b>乳白塑料</b>
+        最“正常”的一块，也最耐看。之前你说奶白壳不错——它就是奶白壳的升级版。</div>
+    </div>
+
+    <div class="cardbox">
+      <div class="stage" style="background:linear-gradient(160deg,#e4d6bd,#cdbda2)">
+        <div class="cp-guide2">
+          <div class="k">C · 导光板 v2</div>
+          <h3>只有底边在亮</h3>
+          <p>面板做成半实，光从底边渗出来，不靠背后的内容。</p>
+        </div>
+      </div>
+      <div class="cap"><b>导光板 v2</b>
+        上一版太透：背后有东西就糊。这一版把面板做实、光收到一条底边，反而更干净。</div>
+    </div>
+
+    <div class="cardbox">
+      <div class="stage" style="background:linear-gradient(160deg,#efe3c9,#ded1b7)">
+        <div class="cp-stack">
+          <div class="sheet s1"></div>
+          <div class="sheet s2"></div>
+          <div class="sheet s3">
+            <div class="k">D · 叠片</div>
+            <h3>三层</h3>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><b>叠片</b>
+        层级靠层数，不靠投影。实测一层 −31、两层 +13、三层 +43（B−R）：
+        一层还是暖的，两层发灰，三层才真的冷。</div>
+    </div>
+
+  </div>
+
+  <hr class="hr">
+
+  <!-- ═══ 按钮 ═══ -->
+  <h2>按钮：八种玩法</h2>
+  <span class="small">
+    你问“有没有更有创意的”。下面这些不是八个配色，是八种<em>不同的物理机制</em>：
+    有的靠芯子发光，有的靠厚度，有的靠侧面，有的干脆什么都不靠。
+    每格都附了我对它的判断，包括哪些我认为不该用。
+  </span>
+
+  <div class="btnrow">
+
+    <div class="btncell">
+      <div class="row"><button class="b-crystal" type="button">立即开始</button></div>
+      <div class="cap"><b>1 · 水晶</b>
+        整颗是透明的，颜色在芯里。最像 00 年代的那一颗。也最容易抢戏——
+        它自己就是主角，压不住它旁边的任何东西。</div>
+    </div>
+
+    <div class="btncell">
+      <div class="row"><button class="b-jelly" type="button">保存修改</button></div>
+      <div class="cap"><b>2 · 果冻</b>
+        厚料，下沿透光。上一版实测文字 5.7:1，是这八个里最稳的一个。
+        我倾向拿它当主按钮。</div>
+    </div>
+
+    <div class="btncell">
+      <div class="row"><button class="b-thick" type="button">确认</button></div>
+      <div class="cap"><b>3 · 厚块</b>
+        能看见侧面，按下会矮一截。它唯一的“功能”就是被按——
+        这个反馈比颜色变化更能说明“我按到了”。</div>
+    </div>
+
+    <div class="btncell">
+      <div class="row">
+        <div class="b-bar-wrap" style="width:220px">
+          <button class="b-bar" type="button" aria-label="拉开门"></button>
+        </div>
+      </div>
+      <div class="cap"><b>4 · 把手条</b>
+        直接照着门把手做：一根横杆，两端圆、中间厚，按下去是“握”。
+        它最不像按钮，所以最适合用在只有一个动作的地方。</div>
+    </div>
+
+    <div class="btncell">
+      <div class="row"><button class="b-lamp" type="button">开灯</button></div>
+      <div class="cap"><b>5 · 灯</b>
+        全站唯一会发光的按钮。只能有一个——因为它就是那盏暖灯本身。
+        用在“进入”这类动词上，比任何强调色都强。</div>
+    </div>
+
+    <div class="btncell">
+      <div class="row">
+        <button class="b-sliver" type="button" aria-label="切到白天">日</button>
+        <button class="b-sliver" type="button" aria-label="切到灯下" style="filter:saturate(.55)">夜</button>
+      </div>
+      <div class="cap"><b>6 · 玻璃片</b>
+        不是胶囊，是一条竖的，用的就是门玻璃那个比例。
+        给图标位和次要开关——形状本身就带说明。</div>
+    </div>
+
+    <div class="btncell">
+      <div class="row"><button class="b-guide" type="button">正在加载</button></div>
+      <div class="cap"><b>7 · 导光板</b>
+        面上什么都没有，光在底边。适合启动态、进行态——
+        因为它看起来就是在“等着通电”。</div>
+    </div>
+
+    <div class="btncell">
+      <div class="row"><button class="b-matte" type="button">取消</button></div>
+      <div class="cap"><b>8 · 磨砂（对照）</b>
+        不发光、不上釉。没有它，上面七个会显得都该用。
+        次要动作全部用这个。</div>
+    </div>
+
+  </div>
+
+  <hr class="hr">
+
+  <h2>我的配法</h2>
+  <span class="small">
+    全放出来是一回事，真用是另一回事。一屏里最多出现<b>两个</b>透明材质：
+    一个承载结构（卡片），一个承载动作（按钮）。超过两个，没有东西是重点。
+  </span>
+  <p class="small">
+    主按钮 → 果冻或灯（每屏最多一个）<br>
+    次要动作 → 磨砂<br>
+    卡片 → 乳白塑料<br>
+    浮层、模态 → 导光板 v2<br>
+    需要一个“有分量”的动作 → 把手条<br>
+    水晶和亮塑料 → 留给封面、海报、开场页，不进操作界面
+  </p>
+
+</div>
+</body>
+</html>
+

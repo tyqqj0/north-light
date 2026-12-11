@@ -1,0 +1,473 @@
+/* North Light · 风格层（lab/style.html）
+ *
+ * 这一层刻意不受 materials.md 的约束。
+ * 系统层（tokens.css）要克制、能用、不出错；
+ * 风格层要能一眼被记住，允许硬高光、允许浮起、允许喧宾夺主。
+ *
+ * 规矩只有一条：风格层的东西不能直接搬进产品。
+ * 要用，先在这里看，再决定它降级成系统层里的哪一种材质。
+ */
+:root {
+  --bg: #f8edd4;
+  --pearl: #fdfaf4;
+  --cream-shade: #ebdcc0;
+  --sand: #dccbb3;
+  --amber: #ffc97e;
+  --halo: #ffe3b8;
+  --wood: #d9c3a0;
+  --bark: #3a3128;
+  --muted: #6a5a47;
+  --frost: #e3eef5;
+  --ice: #cedfe9;
+  --sky-pale: #b4c9d8;
+  --sky: #9db4c4;
+  --glass-blue: #8fb8d4;
+
+  /* 旧的把手蓝：H200 S51% L29% —— 偏青绿，也偏深 */
+  --blue-old: #24566f;
+  /* 新的把手蓝：H208 S43% L40% —— 更蓝、更浅、没那么绿 */
+  --blue: #3a6a93;
+  --blue-mid: #34638c;
+  --blue-pale: #5e8fba;
+  --blue-thick: #2f6088;
+  --blue-dark: #1e4d76;
+
+  --shadow-rgb: 126 96 60;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--bark);
+  font: 15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 64px 40px 110px; }
+
+.eyebrow {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 14px;
+}
+h1 { margin: 0 0 16px; font-size: 40px; line-height: 1.16; letter-spacing: -.03em; }
+h1 em { font-style: normal; color: var(--blue); }
+.lead { margin: 0 0 10px; max-width: 56ch; color: #4a4034; }
+.small { font-size: 13px; color: var(--muted); line-height: 1.72; }
+
+h2 {
+  margin: 74px 0 6px;
+  font-size: 15px; letter-spacing: .2em; text-transform: uppercase;
+  font-weight: 600; color: var(--muted);
+}
+h2 + .small { margin-bottom: 26px; display: block; max-width: 62ch; }
+
+.hr { height: 1px; background: rgb(var(--shadow-rgb) / .16); margin: 68px 0 0; border: 0; }
+
+/* ── 舞台：把材质放在有东西的背景上，才看得出它透不透 ── */
+.stage {
+  position: relative;
+  border-radius: 16px;
+  padding: 44px 40px;
+  display: grid;
+  place-items: center;
+  min-height: 210px;
+  background:
+    radial-gradient(120% 90% at 50% -20%, #fffdf6, transparent 62%),
+    var(--cream-shade);
+  border: 1px solid rgb(var(--shadow-rgb) / .14);
+  overflow: hidden;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 62%;
+  width: 46px;
+  background: linear-gradient(170deg, var(--sky-pale), var(--ice) 48%, var(--frost));
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(255 255 255 / .5);
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  left: calc(62% - 54px); right: 96px; top: 50%;
+  height: 9px; margin-top: -4px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, var(--blue-mid), var(--blue-dark));
+  box-shadow: 0 2px 6px rgb(var(--shadow-rgb) / .22), inset 0 1px 0 rgb(255 255 255 / .3);
+}
+.stage > * { position: relative; z-index: 2; }
+
+/* ═══════════ 把手蓝：三个候选 ═══════════
+ * 一枚把手不是一整块色，它是「同一种蓝的几个明度」：
+ * 受光面最浅，料身中间，压在门上的侧边最深。
+ * 厚塑料之所以显蓝，是因为光在里面走了更长的一段。 */
+.plastic {
+  width: 150px; height: 46px;
+  border-radius: 10px;
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--d) 78%, #fff) 0%,
+    var(--d) 26%,
+    var(--d) 74%,
+    var(--e) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .5),
+    inset 0 -2px 3px rgb(0 0 0 / .001),
+    inset 0 -3px 5px color-mix(in oklab, var(--e) 70%, transparent),
+    0 4px 10px -3px rgb(var(--shadow-rgb) / .5),
+    0 1px 2px rgb(var(--shadow-rgb) / .3);
+  position: relative;
+  overflow: hidden;
+}
+.plastic::after {
+  content: "";
+  position: absolute; inset: 0 0 auto; height: 46%;
+  background: linear-gradient(180deg, rgb(255 255 255 / .46), rgb(255 255 255 / .04) 84%, transparent);
+}
+.blue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.blue-cell {
+  border-radius: 14px; padding: 22px;
+  background: rgb(255 255 255 / .5);
+  border: 1px solid rgb(var(--shadow-rgb) / .12);
+  display: grid; gap: 14px; justify-items: start;
+}
+.blue-cell .plane {
+  width: 100%; height: 76px; border-radius: 10px;
+  background: var(--d);
+}
+.blue-cell dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 12px; }
+.blue-cell dt { color: var(--muted); }
+.blue-cell dd { margin: 0; font-variant-numeric: tabular-nums; }
+.blue-cell b { font-size: 13.5px; letter-spacing: .02em; }
+
+/* ═══════════ 卡片 ═══════════ */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+
+/* 卡片在 stage 里是 grid 的子项，默认 shrink-to-fit，宽度会随文字长度抖。
+   统一钉死，四块才好并排比较。 */
+.cp-gloss, .cp-milky, .cp-guide2, .cp-stack {
+  width: 100%;
+  max-width: 520px;
+  min-height: 176px;
+}
+
+.cardbox { display: grid; gap: 12px; }
+.cardbox .cap { font-size: 12.5px; color: var(--muted); line-height: 1.66; }
+.cardbox .cap b { color: var(--bark); }
+
+/* ── A 亮塑料：一层漆。上半截亮到发白，中线以下收暗。
+      那道光有一条明确的终止线 —— 这正是系统层禁止、风格层允许的东西。 */
+.cp-gloss {
+  position: relative;
+  border-radius: 18px;
+  padding: 26px 28px 24px;
+  min-height: 168px;
+  color: #fff;
+  background:
+    linear-gradient(180deg,
+      rgb(255 255 255 / .92) 0%,
+      rgb(255 255 255 / .55) 30%,
+      rgb(255 255 255 / .12) 47%,
+      rgb(255 255 255 / 0) 51%,
+      rgb(0 0 0 / .06) 100%),
+    radial-gradient(130% 90% at 26% -18%, var(--blue-pale), transparent 58%),
+    linear-gradient(168deg, var(--blue) 0%, var(--blue-mid) 46%, var(--blue-dark) 100%);
+  box-shadow:
+    0 22px 44px -26px rgb(var(--shadow-rgb) / .8),
+    0 3px 8px -4px rgb(var(--shadow-rgb) / .55),
+    inset 0 1px 0 rgb(255 255 255 / .9),
+    inset 0 -3px 10px color-mix(in oklab, var(--blue-dark) 60%, transparent);
+}
+.cp-gloss .k { font-size: 10.5px; letter-spacing: .2em; opacity: .82; }
+.cp-gloss h3 { margin: 8px 0 6px; font-size: 22px; letter-spacing: -.02em; font-weight: 600; }
+.cp-gloss p { margin: 0; font-size: 12.8px; line-height: 1.62; opacity: .9; }
+
+/* ── B 乳白塑料：不透明，但有层壳。光进不去太深，只在表面铺一层。
+      感头像一块打磨过的 PP 板 —— 这是最「正常」的一块，也最耐看。 */
+.cp-milky {
+  position: relative;
+  border-radius: 18px;
+  padding: 26px 28px 24px;
+  min-height: 168px;
+  background:
+    radial-gradient(150% 110% at 30% -30%, #fff, transparent 56%),
+    linear-gradient(180deg, #fbf3e2, #f0e4cb);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -8px 16px -8px rgb(var(--shadow-rgb) / .18),
+    0 10px 26px -18px rgb(var(--shadow-rgb) / .8),
+    0 1px 2px rgb(var(--shadow-rgb) / .12);
+  border: 1px solid rgb(255 255 255 / .8);
+  outline: 1px solid rgb(var(--shadow-rgb) / .1);
+  outline-offset: -1px;
+}
+.cp-milky .k { font-size: 10.5px; letter-spacing: .2em; color: var(--muted); }
+.cp-milky h3 { margin: 8px 0 6px; font-size: 22px; letter-spacing: -.02em; font-weight: 600; }
+.cp-milky p { margin: 0; font-size: 12.8px; line-height: 1.62; color: #5d5245; }
+.cp-milky .dot {
+  position: absolute; right: 24px; top: 24px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 4px rgb(255 201 126 / .3), 0 0 14px 2px rgb(255 201 126 / .55);
+}
+
+/* ── C 导光板 v2：上一版太透，空白处好看，一有东西就糊成一团。
+      这一版把面板做成半实，光只从底边渗出来，不靠背后的内容。 */
+.cp-guide2 {
+  position: relative;
+  border-radius: 14px;
+  padding: 26px 28px 34px;
+  min-height: 168px;
+  overflow: hidden;
+  background:
+    linear-gradient(0deg, rgb(255 255 255 / .96) 0%, rgb(255 255 255 / .34) 14%, transparent 34%),
+    linear-gradient(168deg,
+      rgb(247 251 253 / .86) 0%,
+      rgb(233 242 247 / .80) 52%,
+      rgb(214 230 240 / .84) 100%);
+  -webkit-backdrop-filter: blur(9px) saturate(112%);
+  backdrop-filter: blur(9px) saturate(112%);
+  border: 1px solid rgb(255 255 255 / .92);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(255 255 255 / .9),
+    0 16px 34px -24px rgb(var(--shadow-rgb) / .9);
+}
+/* 底边那条发亮的线：导光板真正的标志。
+   原来贴在 bottom:0，被 overflow 裁掉一半，光几乎看不见——
+   挪进来 3px 并加高，才读得出“光从这条边出来”。 */
+.cp-guide2::after {
+  content: "";
+  position: absolute; left: 12px; right: 12px; bottom: 3px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg,
+    transparent, #ffb45c 16%, #fff8e8 44%, #ffb45c 70%, transparent);
+  filter: blur(.5px) drop-shadow(0 0 10px rgb(255 180 92 / 1)) drop-shadow(0 0 3px rgb(255 255 255 / .9));
+}
+.cp-guide2 .k { font-size: 10.5px; letter-spacing: .2em; color: #6e8494; }
+.cp-guide2 h3 { margin: 8px 0 6px; font-size: 22px; letter-spacing: -.02em; font-weight: 600; color: #22404f; }
+.cp-guide2 p { margin: 0; font-size: 12.8px; line-height: 1.62; color: #55697a; }
+
+/* ── D 叠片：层级靠层数。三片错开，每多一层颜色深一档。
+      三片都是绝对定位，所以容器必须自己有宽度和高，否则会塌成一条。 */
+.cp-stack { position: relative; isolation: isolate; }
+.cp-stack .sheet {
+  position: absolute;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .72),
+              0 10px 24px -20px rgb(var(--shadow-rgb) / .9);
+  border: 1px solid rgb(255 255 255 / .66);
+}
+.cp-stack .s1 {
+  inset: 24px 92px 30px 0;
+  background: linear-gradient(168deg, rgb(255 255 255 / .64), rgb(255 255 255 / .34));
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+}
+.cp-stack .s2 {
+  inset: 52px 46px 8px 30px;
+  background: linear-gradient(168deg, rgb(206 223 233 / .68), rgb(180 201 216 / .52));
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+}
+.cp-stack .s3 {
+  inset: 84px 0 0 62px;
+  background: linear-gradient(168deg, rgb(58 106 147 / .46), rgb(30 77 118 / .38));
+  -webkit-backdrop-filter: blur(9px) saturate(118%); backdrop-filter: blur(9px) saturate(118%);
+  z-index: 3;
+  display: grid; align-content: end;
+}
+.cp-stack .s3 .k { font-size: 10.5px; letter-spacing: .2em; color: rgb(255 255 255 / .78); }
+.cp-stack .s3 h3 { margin: 6px 0 0; font-size: 18px; font-weight: 600; color: #fff; }
+
+/* ═══════════ 按钮：八种玩法 ═══════════ */
+.btnrow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.btncell {
+  border-radius: 14px; padding: 26px 24px 20px;
+  background: rgb(255 255 255 / .44);
+  border: 1px solid rgb(var(--shadow-rgb) / .12);
+  display: grid; gap: 18px;
+}
+.btncell .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.btncell .cap { font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.btncell .cap b { color: var(--bark); display: block; margin-bottom: 3px; font-size: 13px; }
+
+/* 1 · 水晶：整个身体是透明的，颜色在芯里。
+      00 年代最典型的那一颗 —— 也是最容易喧宾夺主的。
+ *
+ * 第一版白字只有 1.5:1：水线正好落在字上。水线必须往上抬，
+ * 让文字坐在下半截的深色里，同时把下半截压深一档。 */
+.b-crystal {
+  position: relative;
+  border: 0; cursor: pointer;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font: 600 13.5px/1 inherit; font-family: inherit;
+  color: #fff; text-shadow: 0 1px 1px rgb(24 66 100 / .6);
+  background:
+    linear-gradient(180deg,
+      rgb(255 255 255 / .86) 0%,
+      rgb(255 255 255 / .34) 18%,
+      rgb(255 255 255 / .05) 24%,
+      rgb(255 255 255 / 0) 27%,
+      rgb(255 255 255 / .10) 100%),
+    radial-gradient(100% 72% at 50% 132%, #5f97c6 0%, transparent 46%),
+    linear-gradient(180deg, #7aa2c8 0%, #4a7ba4 12%, #2f6088 26%, #28557a 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .95),
+    inset 0 -2px 4px rgb(24 66 100 / .5),
+    0 0 0 1px rgb(255 255 255 / .55),
+    0 10px 22px -12px rgb(var(--shadow-rgb) / .85),
+    0 0 18px 1px rgb(94 143 186 / .38);
+}
+.b-crystal::before {
+  content: ""; position: absolute; inset: 2px 2px auto; height: 26%;
+  border-radius: 999px 999px 44% 44% / 999px 999px 100% 100%;
+  background: linear-gradient(180deg, rgb(255 255 255 / .95), rgb(255 255 255 / .12));
+  pointer-events: none;
+}
+
+/* 2 · 果冻：料厚，下沿透光。
+      半透明会掉对比度——在米色底上，0.88 的料身白字只剩 3.8:1。
+      所以料色压深、透明度收在 0.90，靠内沿和底光表达“厚”。 */
+.b-jelly {
+  position: relative;
+  border: 0; cursor: pointer;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font: 600 13.5px/1 inherit; font-family: inherit;
+  color: #fff;
+  background:
+    radial-gradient(112% 80% at 50% 132%, rgb(255 227 184 / .62) 0%, transparent 58%),
+    linear-gradient(180deg, rgb(47 96 136 / .90), rgb(30 77 118 / .92));
+  -webkit-backdrop-filter: blur(10px) saturate(124%);
+  backdrop-filter: blur(10px) saturate(124%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .58),
+    inset 0 0 0 1px rgb(255 255 255 / .16),
+    inset 0 -5px 12px color-mix(in oklab, #14527a 60%, transparent),
+    0 12px 24px -14px rgb(var(--shadow-rgb) / .95),
+    0 2px 4px -2px rgb(var(--shadow-rgb) / .7);
+}
+/* 上沿那圈内壁：厚料在边缘会亮一档 */
+.b-jelly::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 40%;
+  border-radius: 999px 999px 46% 46% / 999px 999px 100% 100%;
+  background: linear-gradient(180deg, rgb(255 255 255 / .34), transparent);
+  pointer-events: none;
+}
+
+/* 3 · 厚块：能看见侧面。按下去会矮一截 —— 这是它唯一的「功能」。 */
+.b-thick {
+  border: 0; cursor: pointer;
+  padding: 13px 30px 15px;
+  border-radius: 12px;
+  font: 600 13.5px/1 inherit; font-family: inherit;
+  color: #fff;
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--blue) 80%, #fff) 0%, var(--blue) 22%, var(--blue) 82%, var(--blue-thick) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .62),
+    inset 0 -1px 0 rgb(255 255 255 / .2),
+    0 5px 0 var(--blue-dark),
+    0 7px 0 rgb(var(--shadow-rgb) / .55),
+    0 14px 22px -12px rgb(var(--shadow-rgb) / .8);
+  transition: transform .08s, box-shadow .08s;
+}
+.b-thick:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .5),
+    0 0 0 var(--blue-dark),
+    0 2px 0 rgb(var(--shadow-rgb) / .5),
+    0 6px 12px -8px rgb(var(--shadow-rgb) / .8);
+}
+
+/* 4 · 把手条：直接照着门把手做。
+      一根横着的杆，两端圆、中间厚，按下去是「握」。 */
+.b-bar-wrap {
+  position: relative;
+  padding: 16px 22px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fdf7ea, #f1e5cd);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(var(--shadow-rgb) / .18),
+              0 2px 6px -3px rgb(var(--shadow-rgb) / .5);
+}
+.b-bar {
+  border: 0; cursor: pointer; display: block; width: 100%;
+  height: 26px; border-radius: 13px;
+  background: linear-gradient(180deg, #dbe8f2 0%, #a8c4da 16%, #6d97ba 42%, var(--blue) 52%, var(--blue-mid) 88%, var(--blue-dark) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .9),
+    inset 0 -3px 6px rgb(30 77 118 / .5),
+    0 4px 7px -3px rgb(var(--shadow-rgb) / .75);
+  position: relative;
+  transition: transform .1s;
+}
+.b-bar::after {
+  content: ""; position: absolute; left: 12px; right: 12px; top: 3px; height: 7px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgb(255 255 255 / .8), transparent);
+}
+.b-bar:active { transform: translateY(2px) scaleY(.94); }
+
+/* 5 · 灯：全站唯一会发光的按钮。暖色芯，外面一圈光晕。 */
+.b-lamp {
+  border: 0; cursor: pointer;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font: 600 13.5px/1 inherit; font-family: inherit;
+  color: #5a3a12;
+  background:
+    radial-gradient(88% 130% at 50% 118%, #fff6e2 0%, var(--halo) 34%, var(--amber) 72%),
+    var(--amber);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .95),
+    inset 0 -6px 12px rgb(224 160 70 / .4),
+    0 0 0 1px rgb(255 255 255 / .5),
+    0 10px 26px -12px rgb(224 160 70 / .9),
+    0 0 30px 2px rgb(255 201 126 / .5);
+}
+
+/* 6 · 玻璃片：不是圆角胶囊，是一条竖的。用在图标位、次要动作。 */
+.b-sliver {
+  border: 0; cursor: pointer;
+  width: 40px; height: 52px; border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .8), rgb(255 255 255 / .1) 54%, rgb(255 255 255 / .34)),
+    linear-gradient(180deg, var(--sky-pale), var(--glass-blue));
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(255 255 255 / .6),
+              0 8px 16px -10px rgb(var(--shadow-rgb) / .9);
+  color: #2b4757; font: 600 16px/1 inherit; font-family: inherit;
+  display: grid; place-items: center;
+}
+
+/* 7 · 导光板：面上什么都没有，光在底边。启动态、加载态用。 */
+.b-guide {
+  position: relative; border: 0; cursor: pointer;
+  padding: 14px 30px 16px; border-radius: 10px;
+  font: 600 13.5px/1 inherit; font-family: inherit;
+  color: #2b4a5c;
+  background: linear-gradient(180deg, #fdfefe, #eaf3f8 72%, #dcebf3);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(255 255 255 / .9),
+              0 10px 20px -14px rgb(var(--shadow-rgb) / .9);
+}
+.b-guide::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--amber) 22%, #fff 50%, var(--amber) 78%, transparent);
+  filter: drop-shadow(0 0 7px rgb(255 201 126 / .9));
+  border-radius: 2px;
+}
+
+/* 8 · 磨砂：不发光、不上釉。对照组 —— 没有它，前七个会显得都该用。 */
+.b-matte {
+  border: 0; cursor: pointer;
+  padding: 13px 30px; border-radius: 10px;
+  font: 600 13.5px/1 inherit; font-family: inherit;
+  color: #fff;
+  background: linear-gradient(180deg, var(--blue), var(--blue-mid));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 1px 2px rgb(var(--shadow-rgb) / .3);
+}
+
+
+
