@@ -13,6 +13,8 @@ JOBS = [
     ("real/cam_4_hall_to_living-srgb.png", "hall-to-living.jpg", 1600),
     ("screen/cam_5_wc_corner-srgb.png", "toilet-out-screen.jpg", 1600),
     ("screen/cam_3_wc_out-srgb.png", "door-facing-screen.jpg", 1600),
+    ("style/cam_3_wc_out-srgb.png", "style-door.jpg", 1600),
+    ("style/cam_5_wc_corner-srgb.png", "style-corner.jpg", 1600),
 ]
 
 sc = bpy.context.scene

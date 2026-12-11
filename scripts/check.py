@@ -30,8 +30,12 @@ ROOT = Path(__file__).resolve().parent.parent
 SCAN = [p for p in ROOT.rglob("*") if p.suffix in {".css", ".html", ".ts", ".tsx"}]
 SKIP = {"node_modules", "render", ".git"}
 
-# 唯一允许的实心蓝：亚克力把手
-SOLID_BLUE_OK = {"#2a6089", "#31648b"}  # handle / sky-deep（链接文字，非面积填充）
+# 唯一允许的实心蓝：亚克力把手，以及墨水蓝做的小面积 UI（按钮、选中）。
+# 面积判断交给 review——脚本只拦「拿蓝色刷墙」。
+SOLID_BLUE_OK = {"#24566f", "#356b87", "#2f6480", "#31648b"}
+
+# 色卡（class="sw"）本身就是把颜色实心展示出来，那是它的用途，不是刷面积。
+SWATCH_HINT = 'class="sw"'
 
 
 def hexrgb(h):
@@ -72,7 +76,7 @@ def main() -> int:
 
             # 原则 1 · 蓝色实心填充
             bg = re.search(r"background(?:-color)?\s*:\s*([^;]+)", low)
-            if bg:
+            if bg and SWATCH_HINT not in low:
                 val = bg.group(1)
                 solid = "gradient" not in val and "rgba" not in val and "rgb(" not in val
                 if solid:

@@ -97,6 +97,10 @@ MOODS = {
     # AgX 把过曝区压成灰白、色相全丢——橙就没了。
     # exposure 往下压，让暖灯的橙落在曲线中段。
     "real": dict(world=None, glass=None, exposure=-0.85),
+    # 风格：把玻璃推到 glass-blue（彩度 0.325，是全系统景观蓝的上限）。
+    # 这不是"更真实"，是"更愿意被记住"。只用于封面、海报、社交图。
+    # 超过这条线，玻璃就从"透光"变成"塑料"，所以它只能停在 0.325。
+    "style": dict(world=12.0, glass="#8FB8D4", exposure=-0.55),
     # 屏幕：天光更足、玻璃的蓝再往前走一档、曝光略高
     "screen": dict(world=10.5, glass="#C4E0F0", exposure=-0.35),
 }

@@ -1,36 +1,35 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "$description": "默认是 lamp（灯下、暖、米色）。day 是另一种光，不是反色。v0.3 按实测校准。",
   "lamp": {
-    "$description": "站在厕所里：暖光是环境，窗外是蓝的。默认模式。",
+    "$description": "默认模式。你站在厕所里：暖灯是环境，蓝是窗。",
     "bg": { "$type": "color", "$value": "{warm.cream}" },
     "bg-sunken": { "$type": "color", "$value": "{warm.cream-shade}" },
     "surface": { "$type": "color", "$value": "{warm.pearl}" },
     "fg": { "$type": "color", "$value": "{warm.bark}" },
     "fg-muted": { "$type": "color", "$value": "#6A5A47" },
     "line": { "$type": "color", "$value": "{warm.sand}" },
-    "accent": { "$type": "color", "$value": "{cool.ink-blue}", "$description": "墨水蓝：链接、主按钮。不是景观蓝。" },
-    "accent-soft": { "$type": "color", "$value": "{cool.ice}" },
+    "accent": { "$type": "color", "$value": "{cool.ink.ink-blue}" },
+    "accent-soft": { "$type": "color", "$value": "{cool.view.ice}" },
     "glow": { "$type": "color", "$value": "{warm.amber}" },
-    "focus": { "$type": "color", "$value": "{cool.ink-blue}" },
-    "shadow": { "$type": "color", "$value": "rgb(126 96 60)" },
-    "glass-bg": { "$type": "color", "$value": "rgba(255, 255, 255, 0.34)" },
-    "glass-line": { "$type": "color", "$value": "rgba(255, 255, 255, 0.90)" }
+    "focus": { "$type": "color", "$value": "{cool.ink.ink-blue}" },
+    "shadow": { "$type": "color", "$value": "126 96 60" },
+    "glass": { "$type": "color", "$value": "rgba(255, 255, 255, 0.34)" },
+    "glass-line": { "$type": "color", "$value": "rgba(255, 255, 255, 0.88)" }
   },
   "day": {
-    "$description": "站在客厅里：天光是环境，门后是暖的。",
-    "bg": { "$type": "color", "$value": "#EAF1F5" },
-    "bg-sunken": { "$type": "color", "$value": "#DCE6EC" },
-    "surface": { "$type": "color", "$value": "#F8FBFC" },
+    "$description": "另一种光。不是反色——天光是环境，暖是门后。",
+    "bg": { "$type": "color", "$value": "#EDF2F5" },
+    "bg-sunken": { "$type": "color", "$value": "#DFE8ED" },
+    "surface": { "$type": "color", "$value": "#F9FBFC" },
     "fg": { "$type": "color", "$value": "#212B33" },
     "fg-muted": { "$type": "color", "$value": "#5B6D7A" },
-    "line": { "$type": "color", "$value": "#C7D5DE" },
-    "accent": { "$type": "color", "$value": "{cool.ink-blue}" },
-    "accent-soft": { "$type": "color", "$value": "{cool.ice}" },
+    "line": { "$type": "color", "$value": "#C6D4DD" },
+    "accent": { "$type": "color", "$value": "{cool.ink.handle}" },
+    "accent-soft": { "$type": "color", "$value": "{cool.view.ice}" },
     "glow": { "$type": "color", "$value": "{warm.amber}" },
     "focus": { "$type": "color", "$value": "{warm.ember}" },
-    "shadow": { "$type": "color", "$value": "rgb(60 92 120)" },
-    "glass-bg": { "$type": "color", "$value": "rgba(230, 240, 245, 0.38)" },
-    "glass-line": { "$type": "color", "$value": "rgba(255, 255, 255, 0.75)" }
+    "shadow": { "$type": "color", "$value": "60 92 120" },
+    "glass": { "$type": "color", "$value": "rgba(227, 238, 245, 0.38)" },
+    "glass-line": { "$type": "color", "$value": "rgba(255, 255, 255, 0.78)" }
   }
 }

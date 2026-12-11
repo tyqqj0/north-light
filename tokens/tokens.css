@@ -1,132 +1,179 @@
-/* North Light — tokens v0.3（3D 实测校准）
+/* North Light — tokens v0.7（定稿）
  *
  * 默认 = lamp（灯下：暖环境 + 一块透蓝）。切 day 用 <html data-mode="day">。
  *
- * v0.3 最重要的一处修正：
- *   蓝色拆成两条轴。
- *     景观蓝 sky/frost/ice  彩度 0.10–0.20  —— 只做透光、渐变、大面积
- *     墨水蓝 ink-blue/handle 彩度 0.60      —— 只做文字、按钮、需要辨认的元素
- *   实测两者相差 4 倍。v0.2 把它们混成一条轴，所以「太蓝了」。
+ * 三条硬约束，写在这里方便查：
+ *   1. 暖轴彩度 0.14–0.31，全部 B−R 为负。冷轴反过来。
+ *   2. 景观蓝（view）彩度 ≤ 0.33，只做透光；墨水蓝（ink）彩度 ≥ 0.60，只做文字。
+ *      混用会同时毁掉两边。
+ *   3. 没有纯黑，没有中性灰。所有暗部继承环境色温。
  */
 
 :root {
-  /* ---------- warm：环境 ---------- */
-  --nl-pearl: #fcf8f1;
-  --nl-cream: #f4eada;
-  --nl-cream-shade: #e8dbc8;
+  /* ---------- 暖轴：pearl → cream → cream-shade → sand → wood → bark ---------- */
+  --nl-pearl: #fdfaf4;
+  --nl-cream: #f8edd4;
+  --nl-cream-shade: #ebdcc0;
   --nl-sand: #dccbb3;
-  --nl-amber: #ffd9a0;
-  --nl-amber-halo: #ffedd0;
-  --nl-ember: #9e611f;
-  --nl-wood: #c09a6e;
-  --nl-wood-shade: #7e5b3c;
+  --nl-amber: #ffc97e;
+  --nl-amber-halo: #ffe3b8;
+  --nl-ember: #95591b;
+  --nl-wood: #d9c3a0;
+  --nl-wood-shade: #b89a73;
   --nl-bark: #3a3128;
 
-  /* ---------- cool：景观蓝（低彩度，只透光） ---------- */
-  --nl-frost: #e6f0f5;
-  --nl-ice: #cfe0ea;
-  --nl-sky-pale: #b6cbd8;
+  /* ---------- 景观蓝：只做透光，彩度 ≤ 0.33 ---------- */
+  --nl-frost: #e3eef5;
+  --nl-ice: #cedfe9;
+  --nl-sky-pale: #b4c9d8;
   --nl-sky: #9db4c4;
-  --nl-sky-deep: #8fa9bb;
+  --nl-sky-deep: #7e9cb0;
+  --nl-glass-blue: #8fb8d4;   /* 风格版专用，拟真版不要用 */
 
-  /* ---------- cool：墨水蓝（高彩度，只做文字） ---------- */
+  /* ---------- 墨水蓝：只做文字，彩度 ≥ 0.60 ---------- */
   --nl-ink-blue: #356b87;
-  --nl-handle: #2f6480;
+  --nl-handle: #24566f;
 
-  /* ---------- semantic：lamp（默认，灯下） ---------- */
+  /* ---------- 语义：lamp（默认） ---------- */
   --nl-bg: var(--nl-cream);
   --nl-bg-sunken: var(--nl-cream-shade);
   --nl-surface: var(--nl-pearl);
   --nl-fg: var(--nl-bark);
   --nl-fg-muted: #6a5a47;
   --nl-line: var(--nl-sand);
-  --nl-accent: var(--nl-ink-blue);      /* 墨水蓝，不是景观蓝 */
+  --nl-accent: var(--nl-ink-blue);
   --nl-accent-soft: var(--nl-ice);
   --nl-glow: var(--nl-amber);
   --nl-focus: var(--nl-ink-blue);
   --nl-shadow-rgb: 126 96 60;
-  --nl-glass-bg: rgba(255, 255, 255, 0.34);
-  --nl-glass-line: rgba(255, 255, 255, 0.9);
+  --nl-glass-bg: rgb(255 255 255 / 0.34);
+  --nl-glass-line: rgb(255 255 255 / 0.88);
 
   /* ---------- 不随模式变 ---------- */
   --nl-radius: 10px;
-  --nl-pane-ratio: 6.5;
+  --nl-radius-lg: 16px;
+  --nl-pane-ratio: 6.5;      /* 门玻璃 1 : 6.5，全系统的母题比例 */
+  --nl-blur: 14px;
+
+  /* 光的方向：北窗在上。所有渐变都沿用这个方位。 */
+  --nl-light-top: radial-gradient(
+      120% 82% at 50% -12%,
+      color-mix(in oklab, var(--nl-frost) 62%, transparent) 0%,
+      transparent 58%
+    );
 }
 
 [data-mode="day"] {
-  --nl-bg: #eaf1f5;
-  --nl-bg-sunken: #dce6ec;
-  --nl-surface: #f8fbfc;
+  --nl-bg: #edf2f5;
+  --nl-bg-sunken: #dfe8ed;
+  --nl-surface: #f9fbfc;
   --nl-fg: #212b33;
   --nl-fg-muted: #5b6d7a;
-  --nl-line: #c7d5de;
-  --nl-accent: var(--nl-ink-blue);
+  --nl-line: #c6d4dd;
+  --nl-accent: var(--nl-handle);
   --nl-accent-soft: var(--nl-ice);
   --nl-glow: var(--nl-amber);
   --nl-focus: var(--nl-ember);
   --nl-shadow-rgb: 60 92 120;
-  --nl-glass-bg: rgba(230, 240, 245, 0.38);
-  --nl-glass-line: rgba(255, 255, 255, 0.75);
+  --nl-glass-bg: rgb(227 238 245 / 0.38);
+  --nl-glass-line: rgb(255 255 255 / 0.78);
+  --nl-light-top: radial-gradient(
+      120% 82% at 50% -12%,
+      color-mix(in oklab, var(--nl-frost) 40%, transparent) 0%,
+      transparent 62%
+    );
 }
 
 /* ==========================================================
-   配方
+   材质：四个角色
+   表面 / 物件 / 开口 / 焦点
+   层级不靠「浮起来」，靠「是不是墙的一部分」。
    ========================================================== */
 
-/* 玻璃：三件套缺一不可 —— 半透明底 + 模糊 + 一道亮边。
- * 实测：玻璃自己彩度只有 0.127，它不蓝。
- */
-.nl-glass {
+/* ① 表面（墙）：没有边界。一旦有边框，它就变成物件了。 */
+.nl-surface {
+  background: var(--nl-light-top), var(--nl-bg);
+  color: var(--nl-fg);
+}
+
+/* ② 物件（门）：嵌在墙里。一圈暗缝 + 上沿一道极弱的反光 + 几乎不浮。 */
+.nl-object {
+  background: var(--nl-surface);
+  border: 1px solid rgb(var(--nl-shadow-rgb) / 0.13);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.72),
+    inset 0 -1px 0 rgb(var(--nl-shadow-rgb) / 0.06),
+    0 1px 2px rgb(var(--nl-shadow-rgb) / 0.05);
+}
+
+/* ③ 开口（玻璃）：比周围亮，不是比周围暗。
+ *    三件套缺一不可：半透明底 + 背后模糊 + 一道亮边。
+ *    必须放在有内容/有渐变的地方，否则它只是一块灰。 */
+.nl-opening {
   background: var(--nl-glass-bg);
-  -webkit-backdrop-filter: blur(14px) saturate(108%);
-  backdrop-filter: blur(14px) saturate(108%);
+  -webkit-backdrop-filter: blur(var(--nl-blur)) saturate(108%);
+  backdrop-filter: blur(var(--nl-blur)) saturate(108%);
   border: 1px solid var(--nl-glass-line);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    0 2px 14px rgb(var(--nl-shadow-rgb) / 0.07);
 }
 
-/* 暖：光的铺陈。大面积、低对比、没有形状。 */
-.nl-glow {
-  background: radial-gradient(
-    72% 60% at 50% 42%,
-    var(--nl-amber-halo) 0%,
-    color-mix(in oklab, var(--nl-amber-halo) 55%, transparent) 38%,
-    transparent 72%
-  );
+/* ④ 焦点（把手）：唯一允许的实心饱和色。小、硬、不透明。
+ *    面积一放大就变成一块塑料。 */
+.nl-accent {
+  background: var(--nl-accent);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 2px 10px rgb(var(--nl-accent) / 0.28);
 }
 
-/* 阴影：继承环境色 */
-.nl-shadow {
-  box-shadow: 0 8px 26px rgb(var(--nl-shadow-rgb) / 0.11);
+/* ⑤ 地面（木）：网页里不做木纹。
+ *    木纹在 UI 尺度上是噪点，不是信息。这里只保留「比墙更暖、更沉」这一点。 */
+.nl-floor {
+  background: var(--nl-wood);
+  color: var(--nl-bark);
 }
 
-/* 窗：景观蓝。只在玻璃后面，不做文字。
- * 实测窗外天光墙 #C5D5DF 彩度 0.117，所以这里的渐变要极低对比。
- */
-.nl-window {
-  background: radial-gradient(
-    88% 74% at 50% 8%,
-    var(--nl-sky-deep) 0%,
-    var(--nl-sky) 32%,
-    var(--nl-sky-pale) 62%,
-    var(--nl-frost) 88%
-  );
-}
-
-/* 门玻璃：一个竖条。这是整套系统的母题。 */
+/* ---------- 母题：一条竖玻璃 ---------- */
 .nl-pane {
   aspect-ratio: 1 / var(--nl-pane-ratio);
   border-radius: 2px;
   overflow: hidden;
   position: relative;
   border: 1px solid var(--nl-glass-line);
+  background: linear-gradient(
+    170deg,
+    var(--nl-sky-pale) 0%,
+    var(--nl-ice) 46%,
+    var(--nl-frost) 100%
+  );
 }
-.nl-pane > .nl-glass {
+.nl-pane::after {
+  content: "";
   position: absolute;
   inset: 0;
-  border: 0;
+  background: linear-gradient(
+    100deg,
+    rgb(255 255 255 / 0) 32%,
+    rgb(255 255 255 / 0.5) 46%,
+    rgb(255 255 255 / 0) 60%
+  );
+}
+
+/* ---------- 暖光铺陈：大面积、低对比、没有形状 ---------- */
+.nl-glow {
+  background: radial-gradient(
+    72% 62% at 50% 40%,
+    var(--nl-amber-halo) 0%,
+    color-mix(in oklab, var(--nl-amber-halo) 52%, transparent) 40%,
+    transparent 74%
+  );
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .nl-glass {
+  .nl-opening {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--nl-frost);

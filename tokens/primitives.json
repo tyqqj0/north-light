@@ -1,21 +1,22 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "$description": "v0.3：按 3D 实测校准。蓝色拆成两条轴——景观蓝（低彩度，只做透光）与墨水蓝（高彩度，只做文字），实测相差 4 倍。",
+  "$description": "v0.7 定稿。色值来自 3D 实测（Standard/sRGB 版），并按用户要求把玻璃推蓝一档、把手压深一档。彩度是硬约束，不是参考值。",
   "warm": {
+    "$description": "暖轴：pearl → cream → cream-shade → sand → wood → bark。彩度 0.14–0.31，全部 B−R 为负。",
     "pearl": {
       "$type": "color",
-      "$value": "#FCF8F1",
-      "$description": "受光最亮的面。"
+      "$value": "#FDFAF4",
+      "$description": "受光最亮的面。卡片、无需强调的容器。彩度 0.036。"
     },
     "cream": {
       "$type": "color",
-      "$value": "#F4EADA",
-      "$description": "米色的墙。整套系统的底色。实测受光面 #D8AD7B（B−R −93）是它被暖灯照射后的结果，不是色值本身。"
+      "$value": "#F8EDD4",
+      "$description": "米色墙面。灯下模式的底。它是反照率，不是被照后的结果——受暖灯时渲染成 #F8D599 左右。彩度 0.145。"
     },
     "cream-shade": {
       "$type": "color",
-      "$value": "#E8DBC8",
-      "$description": "暖光的暗部。实测明暗比只有 1.1:1——暖灯在小空间里几乎不产生阴影，这是 v0.2 没料到的。"
+      "$value": "#EBDCC0",
+      "$description": "暖光的暗部 / 下沉区域。实测暖灯下明暗比只有 1.1:1，所以它和 cream 只差一点，这是对的。"
     },
     "sand": {
       "$type": "color",
@@ -24,71 +25,82 @@
     },
     "amber": {
       "$type": "color",
-      "$value": "#FFD9A0",
-      "$description": "灯芯。实测灯色 (1.00, 0.76, 0.50) 换算即此值。v0.1 的 #FF7442 严重过橙。"
+      "$value": "#FFC97E",
+      "$description": "灯芯。2200K 白炽取暖灯。白字在它上面只有 1.51:1，所以配 bark 字（8.43:1）。"
     },
     "amber-halo": {
       "$type": "color",
-      "$value": "#FFEDD0",
-      "$description": "灯晕。实测暖灯下白靶为 #DEB27F，色相与它一致但更亮——那是墙体反照率吸收后的结果。"
+      "$value": "#FFE3B8",
+      "$description": "灯晕。大面积暖光的第二层。"
     },
     "ember": {
       "$type": "color",
-      "$value": "#9E611F",
-      "$description": "暖的深端。做文字时用它，不用 amber。"
+      "$value": "#95591B",
+      "$description": "暖的深端。暖色需要当文字时用它。对 cream 4.74:1。"
     },
     "wood": {
       "$type": "color",
-      "$value": "#C09A6E",
-      "$description": "旧木门受光面。实测 #86582D，彩度 0.66——比色值本身更暖，因为受暖灯直射。"
+      "$value": "#D9C3A0",
+      "$description": "浅色实木地板。v0.5 之前这里是木门色——门其实是白的，地板才是木的。彩度 0.263。"
     },
     "wood-shade": {
       "$type": "color",
-      "$value": "#7E5B3C",
-      "$description": "门的暗部、门缝。"
+      "$value": "#B89A73",
+      "$description": "木地板的暗部 / 板缝。"
     },
     "bark": {
       "$type": "color",
       "$value": "#3A3128",
-      "$description": "暖黑。正文色。"
+      "$description": "暖黑。正文色。对 cream 10.94:1。"
     }
   },
   "cool": {
-    "_note": "按实测分成两组。site（景观蓝）彩度 0.10–0.24，只能做透光与渐变；ink（墨水蓝）彩度 0.60，只能做文字与需要辨认的元素。混用会毁掉两边。",
-    "frost": {
-      "$type": "color",
-      "$value": "#E6F0F5",
-      "$description": "玻璃本体。实测透过玻璃的颜色是 #A5B5BD，彩度仅 0.127——玻璃几乎不蓝，这是全系统最重要的一个数。"
+    "$description": "冷轴分成两组，互不通用。一组是光（低彩度，只透光），一组是墨（高彩度，只做需要辨认的东西）。实测两者相差 5 倍。",
+    "view": {
+      "$description": "景观蓝。彩度 0.07–0.33。只做透光、渐变、大面积。不许写文字。",
+      "frost": {
+        "$type": "color",
+        "$value": "#E3EEF5",
+        "$description": "玻璃本体。实测透过玻璃看到的是 #A5B5BD（彩度 0.127）——玻璃本身几乎不蓝。"
+      },
+      "ice": {
+        "$type": "color",
+        "$value": "#CEDFE9",
+        "$description": "玻璃边缘、选中底色。"
+      },
+      "sky-pale": {
+        "$type": "color",
+        "$value": "#B4C9D8",
+        "$description": "低空弥散。"
+      },
+      "sky": {
+        "$type": "color",
+        "$value": "#9DB4C4",
+        "$description": "玻璃后面那块蓝。实测 0.127，此处 0.199——按用户要求「为了好看稍蓝一点点」推了一档。"
+      },
+      "sky-deep": {
+        "$type": "color",
+        "$value": "#7E9CB0",
+        "$description": "景观蓝的深端。只做渐变远端。"
+      },
+      "glass-blue": {
+        "$type": "color",
+        "$value": "#8FB8D4",
+        "$description": "风格版的玻璃。只用于强调视觉的场合，不用于拟真。彩度 0.325——这是全系统景观蓝的上限，超过就不是玻璃是塑料。"
+      }
     },
-    "ice": {
-      "$type": "color",
-      "$value": "#CFE0EA",
-      "$description": "玻璃边缘、选中底色。彩度 0.115。"
-    },
-    "sky-pale": {
-      "$type": "color",
-      "$value": "#B6CBD8",
-      "$description": "低空弥散。彩度 0.157。"
-    },
-    "sky": {
-      "$type": "color",
-      "$value": "#9DB4C4",
-      "$description": "玻璃后面那块蓝。实测窗外天光墙 #C5D5DF，彩度 0.117。原 #6BA2C9 彩度 0.468，是实测值的 4 倍——这正是「太蓝了」的原因。"
-    },
-    "sky-deep": {
-      "$type": "color",
-      "$value": "#8FA9BB",
-      "$description": "景观蓝的深端。仍只做渐变的远端，不做文字。"
-    },
-    "ink-blue": {
-      "$type": "color",
-      "$value": "#356B87",
-      "$description": "墨水蓝。链接、主按钮、图标。实测把手 #2F6480 彩度 0.63。对 cream 4.89:1。与景观蓝是两种东西，不要互换。"
-    },
-    "handle": {
-      "$type": "color",
-      "$value": "#2F6480",
-      "$description": "亚克力把手。实测彩度 0.63。全系统唯一允许的实心蓝。"
+    "ink": {
+      "$description": "墨水蓝。彩度 0.60+。只做文字、按钮、图标。不许当背景。",
+      "ink-blue": {
+        "$type": "color",
+        "$value": "#356B87",
+        "$description": "链接、主按钮、选中态。对 cream 5.01:1。"
+      },
+      "handle": {
+        "$type": "color",
+        "$value": "#24566F",
+        "$description": "亚克力把手。全系统唯一允许的实心蓝。彩度 0.676。"
+      }
     }
   }
 }
