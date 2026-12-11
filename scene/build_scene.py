@@ -142,10 +142,10 @@ HALL = dict(x0=-4.30, x1=-1.80, y0=-3.50, y1=-2.60, h=2.40)  # 玄关通道 2.5 
 BED = dict(x0=1.80, x1=4.30, y0=-3.50, y1=1.90, h=2.60)     # 卧室区
 
 # 厕所门：南墙，朝南开向玄关
-DOOR_X0, DOOR_X1 = -2.74, -2.10      # 0.64 宽
+DOOR_X0, DOOR_X1 = -2.62, -1.98      # 0.64 宽
 DOOR_H = 2.00
 # 玻璃：竖长条，中部偏上
-GL_X0, GL_X1 = -2.50, -2.36          # 0.14 宽
+GL_X0, GL_X1 = -2.38, -2.24          # 0.14 宽（跟着门一起东移）
 GL_Z0, GL_Z1 = 1.00, 1.86            # 0.86 高 -> 约 1 : 6.1
 
 
@@ -175,10 +175,13 @@ def build():
     M_HANDLE = mat("acrylic_handle", s2l("#2F6480"), rough=0.20, spec=0.65,
                    transmission=0.30, ior=1.49)
 
-    # 玻璃本体就是淡蓝的。门朝南后外面的光是中性灰的，
-    # 指望「透进来的光本来就蓝」不成立——蓝在玻璃里。
-    M_GLASS = mat("frosted_glass", s2l("#B4D2E4"), rough=0.42, spec=0.5,
-                  transmission=1.0, ior=1.52)
+    # 磨砂玻璃：透射为主 + 一点点自发光。
+    # 纯透射在暖光包围下会被染成暖灰——蓝相被冲掉，玻璃看起来像块灰板。
+    # 真实磨砂玻璃是把"背后的光"糊开再现出来，所以它比周围更亮、而不是更暗。
+    # 少量 emission 就是在补这一层"糊开的透射光"。
+    M_GLASS = mat("frosted_glass", s2l("#D6E9F5"), rough=0.62, spec=0.35,
+                  transmission=0.92, ior=1.46,
+                  emission=s2l("#C2DDF0"), emission_strength=0.55)
 
     # ---- 地面 / 天花 ----
     box("floor_all", HALL["x0"] - T, BED["x1"] + T, LIV["y0"] - T, LIV["y1"] + T,
@@ -330,21 +333,25 @@ def build():
     for r in (rw, rc):
         r.hide_render = True
 
-    # ---- 暖灯 ----
+    # ---- 暖灯：2200K 白炽取暖灯 ----
+    # 功率密度才是重要的量。28W 点光在 1.25×1.9×2.3 的小空间里
+    # 只够把墙染一点暖，不够主导——而记忆里的厕所是被它填满的。
+    # 40W + 更饱和的橙，才让墙面真的"橙起来"。
     ld = bpy.data.lights.new("heat_lamp", type="POINT")
-    ld.energy = 28.0
-    ld.color = (1.0, 0.86, 0.62)      # v0.5：再黄一点、再亮一点
-    ld.shadow_soft_size = 0.12
+    ld.energy = 26.0
+    ld.color = (1.0, 0.72, 0.38)      # v0.6：2200K，橙而不是黄
+    ld.shadow_soft_size = 0.10
     lamp = bpy.data.objects.new("heat_lamp", ld)
-    lamp.location = (-2.40, -1.05, 2.06)
+    lamp.location = (-2.42, -1.62, 2.04)
     sc.collection.objects.link(lamp)
 
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05, location=lamp.location)
+    # 灯丝本体：要能看见它在发光
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.048, location=lamp.location)
     bulb = bpy.context.object
     bulb.name = "lamp_bulb"
     bulb.data.materials.append(
-        mat("bulb_emit", s2l("#FFE6B6"), rough=1.0,
-            emission=s2l("#FFE3AA"), emission_strength=4.0))
+        mat("bulb_emit", s2l("#FFC46B"), rough=1.0,
+            emission=s2l("#FFB24D"), emission_strength=14.0))
 
     build_world()
     build_cameras()
@@ -374,7 +381,7 @@ def build_world():
     ramp.color_ramp.elements[1].position = 0.75
     ramp.color_ramp.elements[1].color = s2l("#2A6699")
 
-    bg.inputs["Strength"].default_value = 12.0
+    bg.inputs["Strength"].default_value = 7.5
 
     nt.links.new(geo.outputs["Incoming"], sep.inputs["Vector"])
     nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
@@ -407,13 +414,14 @@ def build_cameras():
     add_cam("cam_2_hall", (-1.95, -3.05, 1.52), (-4.30, -3.05, 1.20), lens=15.0)
 
     # 3) 厕所里，朝南透过玻璃往外看（这套配色的原点）
-    add_cam("cam_3_wc_out", (-2.42, -1.02, 1.56), (-2.42, -3.50, 1.02), lens=13.0)
+    # 站得比门低、退到北端：这样灯在画面上部、门在中间，接近记忆里的视角
+    add_cam("cam_3_wc_out", (-2.42, -0.80, 1.44), (-2.42, -3.50, 1.34), lens=14.0)
 
     # 4) 玄关往东回望客厅
     add_cam("cam_4_hall_to_living", (-4.05, -3.02, 1.50), (1.30, -2.70, 1.22), lens=15.0)
 
     # 5) 厕所内部，斜看门 + 灯
-    add_cam("cam_5_wc_corner", (-2.92, -0.82, 1.62), (-2.05, -2.62, 1.10), lens=15.0)
+    add_cam("cam_5_wc_corner", (-2.94, -0.78, 1.55), (-2.10, -2.62, 1.42), lens=16.0)
 
     # ---- 测量机位：正对目标，画面中心即被测面 ----
     add_cam("m_ref_cool", (0.505, LIV["y0"] + 0.42, 1.40),
