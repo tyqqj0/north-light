@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Light · 材质试验</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="materials.css">
+</head>
+<body>
+
+<p class="tag">NORTH LIGHT · LAB · 试验页，不属于系统</p>
+<h1>有厚度的透明</h1>
+<p class="lede">
+  配色定了，但卡片还是平的。这一页把几种「有厚度的透明材料」并排放着。
+  每个舞台后面都垫了同一条玻璃和同一根把手，看它们各自怎么透。
+</p>
+
+<div class="grid">
+
+  <article class="study">
+    <div class="stage">
+      <i class="strip"></i><i class="bar"></i>
+      <div class="spec m-now">
+        <div class="k">物件 · 卡片</div>
+        <div class="t">现在的卡片</div>
+        <p class="p">一圈缝，一道上沿光。它完全不透，也没有厚度。</p>
+      </div>
+    </div>
+    <h3>0 · 现在的</h3>
+    <p class="like">像：一张贴在墙上的纸。</p>
+    <ul>
+      <li>只有颜色和一条 1px 的边</li>
+      <li>后面有什么，它不知道</li>
+    </ul>
+  </article>
+
+  <article class="study">
+    <div class="stage">
+      <i class="strip"></i><i class="bar"></i>
+      <div class="spec m-shell">
+        <div class="k">物件 · 卡片</div>
+        <div class="t">奶白壳</div>
+        <p class="p">边上多了一圈内沿，那是壁厚。后面的颜色闷着透出来。</p>
+      </div>
+    </div>
+    <h3>1 · 奶白壳</h3>
+    <p class="like">像：半透明的收纳盒、灯罩。</p>
+    <ul>
+      <li>外缝 + 6px 内沿 = 壁厚</li>
+      <li>背后大模糊，同时提饱和</li>
+      <li>底部一道内阴影 = 料厚</li>
+    </ul>
+  </article>
+
+  <article class="study">
+    <div class="stage">
+      <i class="strip"></i><i class="bar"></i>
+      <div class="spec m-edge">
+        <div class="k">物件 · 卡片</div>
+        <div class="t">导光板</div>
+        <p class="p">面几乎是空的，光在底边上亮着。</p>
+      </div>
+    </div>
+    <h3>2 · 导光板</h3>
+    <p class="like">像：亚克力台卡、侧发光的标牌。</p>
+    <ul>
+      <li>几乎不模糊（清料）</li>
+      <li>底边一条亮线，向上衰减</li>
+      <li>投影是一片暖光，不是暗影</li>
+    </ul>
+  </article>
+
+  <article class="study">
+    <div class="stage">
+      <i class="strip"></i><i class="bar"></i>
+      <div class="ctl">
+        <span class="m-jelly">主操作</span>
+        <span class="m-jelly warm">暖动作</span>
+        <span class="m-jelly clear">次操作</span>
+        <span class="toggle"><i class="m-jelly"></i></span>
+        <span class="m-jelly sm">标签</span>
+        <span class="m-jelly clear sm">标签</span>
+        <span class="m-jelly warm sm">标签</span>
+      </div>
+    </div>
+    <h3>3 · 果冻亚克力</h3>
+    <p class="like">像：门上那枚把手。</p>
+    <ul>
+      <li>上深下浅：光从底下透出来</li>
+      <li>投影带着它自己的颜色</li>
+      <li>高光散开，不画硬边</li>
+    </ul>
+  </article>
+
+  <article class="study">
+    <div class="stage plain">
+      <i class="sheet s1"></i><i class="sheet s2"></i><i class="sheet s3"></i>
+    </div>
+    <h3>4 · 叠片</h3>
+    <p class="like">像：透明文件夹、滤色片。</p>
+    <ul>
+      <li>层级靠层数表达，不靠投影</li>
+      <li>实测 B−R：一层 −31，两层 +13，三层 +43</li>
+      <li>一层还是暖的，两层发灰，三层才蓝</li>
+    </ul>
+  </article>
+
+  <article class="study">
+    <div class="stage plain">
+      <i class="sheet a"></i><i class="sheet warm b"></i>
+    </div>
+    <h3>5 · 暖片压冷片</h3>
+    <p class="like">一个试验：两种温度直接叠在一起会怎样。</p>
+    <ul>
+      <li>重叠处彩度 0.288，比单独的暖片 0.355 更浊</li>
+      <li>冷片被吃掉了，没有出现新的颜色</li>
+      <li>两种温度不能直接叠，中间要隔一层</li>
+    </ul>
+  </article>
+
+</div>
+
+</body>
+</html>

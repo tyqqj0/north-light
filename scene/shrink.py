@@ -16,6 +16,11 @@ JOBS = [
 sc = bpy.context.scene
 sc.render.image_settings.file_format = "JPEG"
 sc.render.image_settings.quality = 88
+# save_render 会套用场景的显示变换（默认 AgX），会把成品图压灰。见 export.py 的说明。
+sc.view_settings.view_transform = "Standard"
+sc.view_settings.look = "None"
+sc.view_settings.exposure = 0.0
+sc.view_settings.gamma = 1.0
 
 for src, out, width in JOBS:
     p = SRC / src
