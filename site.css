@@ -1,0 +1,580 @@
+/* North Light · v0.8 「墙前的一道玻璃」
+ *
+ * 页面结构只有一件事：一道竖着的磨砂玻璃，固定盖在页面右侧，
+ * 内容从它后面滚过去。它没被藏起来，它就在你面前。
+ *
+ * 尺寸是母题本身：宽 = 视口高 / 6。全站只有这一个比例。
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--nl-light-top), var(--nl-bg);
+  background-attachment: fixed;
+  color: var(--nl-fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background .5s ease, color .35s ease;
+}
+
+::selection { background: var(--nl-amber-halo); color: var(--nl-bark); }
+
+/* 那盏暖灯铺在墙上的光。整页只有这一处「环境光」，
+ * 它没有形状、没有边界，就是让暖色不是一块平涂。 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 32% at 16% -6%,
+      color-mix(in oklab, var(--nl-amber) 40%, transparent), transparent 62%),
+    radial-gradient(34% 24% at 58% 106%,
+      color-mix(in oklab, var(--nl-amber-halo) 32%, transparent), transparent 64%);
+}
+
+.page { position: relative; z-index: 1; }
+
+/* 白天：你站在客厅里，头顶没有灯——只有北窗的天光。 */
+[data-mode="day"] body::before {
+  background:
+    radial-gradient(56% 42% at 46% -10%,
+      rgb(255 255 255 / .86), transparent 64%),
+    radial-gradient(30% 20% at 72% 104%,
+      color-mix(in oklab, var(--nl-amber) 14%, transparent), transparent 66%);
+}
+
+code, .mono {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────────────────────────
+   一道玻璃：不是装饰，是这页面的结构
+   ───────────────────────────────────────────── */
+.pane {
+  position: fixed;
+  top: 0; right: 5vw; bottom: 0;
+  /* 理想宽度 = 视口高 / 6（母题比例）。但一根玻璃条不该在超高屏幕上
+     变成一块板，所以上下都钳住。 */
+  width: clamp(128px, calc(100vh / 6), 210px);
+  z-index: 60;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgb(255 255 255 / .30) 0%,
+      rgb(255 255 255 / .16) 38%,
+      rgb(255 255 255 / .22) 100%),
+    linear-gradient(180deg, var(--nl-sky-pale), var(--nl-ice) 55%, var(--nl-frost));
+  background-blend-mode: screen, normal;
+  -webkit-backdrop-filter: blur(17px) saturate(118%) brightness(1.04);
+  backdrop-filter: blur(17px) saturate(118%) brightness(1.04);
+  border-left: 1px solid var(--nl-glass-line);
+  border-right: 1px solid rgb(255 255 255 / .42);
+  box-shadow:
+    inset 14px 0 26px -18px rgb(255 255 255 / .95),
+    inset -14px 0 26px -18px rgb(255 255 255 / .75),
+    -1px 0 0 rgb(var(--nl-shadow-rgb) / .04),
+    1px 0 0 rgb(var(--nl-shadow-rgb) / .04);
+}
+
+/* 顶端的一团柔光。散开的才叫高光，收成一条边的叫塑料。 */
+.pane::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46vh;
+  background: radial-gradient(
+    62% 58% at 50% 0%,
+    rgb(255 255 255 / .72) 0%,
+    rgb(255 255 255 / .26) 42%,
+    transparent 74%
+  );
+}
+
+/* 底端一点冷，让整条玻璃有「越往下越远」的感觉 */
+.pane::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 34vh;
+  background: linear-gradient(0deg, rgb(126 156 176 / .22), transparent);
+}
+
+@media (max-width: 860px) {
+  .pane { display: none; }
+}
+
+/* ─────────────────────────────────────────────
+   版式骨架：一条左轴，一条右轴
+   ───────────────────────────────────────────── */
+.axis {
+  position: fixed;
+  top: 0; bottom: 0;
+  left: var(--gutter);
+  width: 1px;
+  background: linear-gradient(180deg,
+    transparent, rgb(var(--nl-shadow-rgb) / .16) 8%,
+    rgb(var(--nl-shadow-rgb) / .16) 92%, transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+:root { --gutter: 7vw; }
+
+.page { padding: 0 var(--gutter); }
+
+section {
+  position: relative;
+  padding: 132px 0 132px 0;
+  border-top: 1px solid rgb(var(--nl-shadow-rgb) / .10);
+}
+
+/* 段号挂在轴上，这是「对齐」真正起作用的地方 */
+.num {
+  position: absolute;
+  right: calc(100% + 26px);
+  top: 134px;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--nl-fg-muted);
+  opacity: .55;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────────
+   顶栏
+   ───────────────────────────────────────────── */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--gutter);
+  border-bottom: 1px solid transparent;
+  transition: background .3s, border-color .3s, backdrop-filter .3s;
+}
+
+.topbar.solid {
+  background: color-mix(in oklab, var(--nl-bg) 68%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  border-bottom-color: rgb(var(--nl-shadow-rgb) / .10);
+}
+
+.brand {
+  display: flex; align-items: baseline; gap: 10px;
+  font-weight: 600; letter-spacing: -.01em;
+}
+.brand .v {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px; letter-spacing: .1em;
+  color: var(--nl-fg-muted); opacity: .8;
+  font-weight: 400;
+}
+
+.switch {
+  display: flex; gap: 2px; padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--nl-shadow-rgb) / .14);
+  background: rgb(255 255 255 / .34);
+}
+.switch button {
+  border: 0; cursor: pointer;
+  padding: 5px 14px; border-radius: 999px;
+  font: inherit; font-size: 12.5px;
+  color: var(--nl-fg-muted);
+  background: transparent;
+  transition: background .25s, color .25s;
+}
+.switch button[aria-pressed="true"] {
+  background: var(--nl-surface);
+  color: var(--nl-fg);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .9),
+              0 1px 3px rgb(var(--nl-shadow-rgb) / .12);
+}
+
+/* ─────────────────────────────────────────────
+   文字尺度
+   ───────────────────────────────────────────── */
+.eyebrow {
+  font-size: 11.5px; letter-spacing: .17em;
+  color: var(--nl-fg-muted);
+  text-transform: none;
+  margin: 0 0 22px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.9rem, 6.1vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  font-weight: 600;
+  max-width: 15ch;
+}
+h1 em {
+  font-style: normal;
+  color: var(--nl-accent);
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-size: clamp(1.7rem, 2.85vw, 2.45rem);
+  line-height: 1.24;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 1rem; letter-spacing: -.005em; font-weight: 600;
+}
+
+.lead {
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: var(--nl-fg);
+  max-width: 46ch;
+  margin: 30px 0 0;
+}
+.lead + .lead { margin-top: 14px; }
+
+.note {
+  font-size: 12.8px;
+  line-height: 1.72;
+  color: var(--nl-fg-muted);
+  max-width: 52ch;
+}
+
+/* ─────────────────────────────────────────────
+   01 · 首屏
+   ───────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 120px;
+  border-top: 0;
+}
+.hero .meta {
+  display: flex; gap: 46px; flex-wrap: wrap;
+  margin-top: 52px;
+  padding-top: 22px;
+  border-top: 1px solid rgb(var(--nl-shadow-rgb) / .12);
+  width: 100%; max-width: 560px;
+}
+.hero .meta div { display: flex; flex-direction: column; gap: 2px; }
+.hero .meta b {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 15px; font-weight: 600; letter-spacing: -.01em;
+}
+.hero .meta span {
+  font-size: 11px; letter-spacing: .04em; color: var(--nl-fg-muted);
+}
+
+/* ─────────────────────────────────────────────
+   02 · 全宽色带：唯一故意从玻璃后面穿过去的东西
+   ───────────────────────────────────────────── */
+.band {
+  position: relative;
+  height: 210px;
+  margin: 46px calc(var(--gutter) * -1) 0;
+  border-top: 1px solid rgb(var(--nl-shadow-rgb) / .12);
+  border-bottom: 1px solid rgb(var(--nl-shadow-rgb) / .12);
+  background:
+    radial-gradient(46% 130% at 16% 46%, rgb(255 255 255 / .55), transparent 66%),
+    linear-gradient(94deg,
+      var(--nl-amber) 0%,
+      var(--nl-amber-halo) 16%,
+      var(--nl-cream) 32%,
+      var(--nl-sand) 48%,
+      var(--nl-sky-pale) 68%,
+      var(--nl-sky) 100%);
+}
+.band::after {
+  content: "这条色带从玻璃后面穿过去。";
+  position: absolute;
+  left: var(--gutter);
+  bottom: 20px;
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  color: var(--nl-fg-muted);
+}
+
+/* ─────────────────────────────────────────────
+   03 · 配色
+   ───────────────────────────────────────────── */
+.rail { margin-top: 46px; }
+.rail-head {
+  display: flex; align-items: baseline; gap: 14px;
+  margin-bottom: 14px;
+  font-size: 11.5px; letter-spacing: .13em;
+  color: var(--nl-fg-muted);
+}
+.rail-head i {
+  font-style: normal; letter-spacing: 0;
+  opacity: .62; font-size: 12px;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.chip { width: 92px; }
+.chip .fill {
+  height: 104px;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--nl-shadow-rgb) / .13);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5);
+}
+.chip .cname {
+  margin-top: 9px;
+  font-size: 11.5px; font-weight: 500; letter-spacing: -.005em;
+}
+.chip .chex {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px; color: var(--nl-fg-muted);
+  letter-spacing: .01em;
+}
+.chip .cuse {
+  font-size: 10.5px; color: var(--nl-fg-muted);
+  line-height: 1.5; margin-top: 1px;
+}
+
+/* ─────────────────────────────────────────────
+   04 · 材质：四根竖柱，跟玻璃同一个方向
+   ───────────────────────────────────────────── */
+.mats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 46px;
+}
+.mat .demo {
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgb(var(--nl-shadow-rgb) / .12);
+}
+.mat .cap { margin-top: 18px; }
+.mat .cap .idx {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px; letter-spacing: .14em;
+  color: var(--nl-fg-muted);
+}
+.mat .rule {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid rgb(var(--nl-shadow-rgb) / .12);
+  font-size: 11.5px; line-height: 1.62; color: var(--nl-fg-muted);
+}
+.mat .rule b { color: var(--nl-ember); font-weight: 600; }
+
+/* 四根柱子各自的样子 */
+.d-surface {
+  background:
+    radial-gradient(118% 66% at 50% -10%,
+      color-mix(in oklab, var(--nl-frost) 92%, transparent), transparent 58%),
+    radial-gradient(90% 60% at 62% 108%,
+      color-mix(in oklab, var(--nl-amber-halo) 62%, transparent), transparent 60%),
+    var(--nl-bg);
+}
+/* 表面没有边界。为了让你看见它，这里给个「旁边还有别的东西」的暗示：
+   一条极弱的斜向明暗，像墙被柱子挡住一半。 */
+.d-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(102deg,
+    transparent 38%, rgb(var(--nl-shadow-rgb) / .05) 60%, transparent 82%);
+}
+.d-object {
+  background: var(--nl-bg-sunken);
+  display: grid; place-items: center;
+}
+.d-object > .door {
+  width: 58%; height: 76%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fffdf9, var(--nl-surface) 40%, var(--nl-cream-shade) 130%);
+  border: 1px solid rgb(var(--nl-shadow-rgb) / .18);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(var(--nl-shadow-rgb) / .10);
+  position: relative;
+}
+.d-object > .door::before {
+  content: ""; position: absolute;
+  left: 50%; top: 16%; transform: translateX(-50%);
+  width: 13%; height: 44%;
+  border-radius: 1px;
+  background: linear-gradient(170deg, var(--nl-sky-pale), var(--nl-frost));
+  border: 1px solid var(--nl-glass-line);
+  box-shadow: inset 0 0 10px rgb(255 255 255 / .8);
+}
+.d-opening {
+  background:
+    radial-gradient(70% 50% at 30% 20%, #fff 0%, transparent 60%),
+    linear-gradient(150deg, var(--nl-amber-halo), var(--nl-wood) 46%, var(--nl-sky) 100%);
+  display: grid; place-items: center;
+}
+.d-opening > .sheet {
+  width: 62%; height: 66%;
+  border-radius: 8px;
+  background: rgb(255 255 255 / .26);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  border: 1px solid rgb(255 255 255 / .8);
+  box-shadow: inset 12px 0 20px -14px #fff, inset -12px 0 20px -14px #fff;
+  position: relative;
+}
+.d-opening > .sheet::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 40%;
+  border-radius: 8px 8px 0 0;
+  background: radial-gradient(60% 100% at 50% 0%, rgb(255 255 255 / .7), transparent 76%);
+}
+.d-accent {
+  background: var(--nl-bg-sunken);
+  display: grid; place-items: center;
+}
+.d-accent > .knob {
+  width: 52%; height: 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--nl-handle) 78%, #fff),
+    var(--nl-handle) 46%,
+    color-mix(in oklab, var(--nl-handle) 84%, #16323f));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .55),
+    0 4px 12px rgb(36 86 111 / .32);
+  position: relative;
+}
+.d-accent > .knob::after {
+  content: ""; position: absolute;
+  inset: 2px 12% auto; height: 3px; border-radius: 999px;
+  background: rgb(255 255 255 / .38);
+}
+
+/* ─────────────────────────────────────────────
+   05 · 组件
+   ───────────────────────────────────────────── */
+.lib { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 40px; }
+
+.btn {
+  border: 0; cursor: pointer; font: inherit;
+  padding: 10px 20px; border-radius: 9px;
+  font-size: 13.5px; font-weight: 500;
+  transition: transform .12s, box-shadow .2s, background .2s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-solid {
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--nl-accent) 88%, #fff),
+    var(--nl-accent) 62%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .30),
+              0 3px 12px rgb(var(--nl-accent) / .30);
+}
+.btn-outline {
+  background: transparent; color: var(--nl-accent);
+  box-shadow: inset 0 0 0 1px rgb(var(--nl-accent) / .42);
+}
+.btn-glow {
+  background: linear-gradient(180deg, var(--nl-amber-halo), var(--nl-amber));
+  color: var(--nl-bark); font-weight: 600;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .7),
+              0 4px 16px rgb(var(--nl-amber) / .40);
+}
+.field {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px; border-radius: 9px;
+  background: rgb(255 255 255 / .55);
+  box-shadow: inset 0 0 0 1px rgb(var(--nl-shadow-rgb) / .18);
+  color: var(--nl-fg-muted); font-size: 13.5px;
+  min-width: 220px;
+}
+.field .caret { color: var(--nl-accent); }
+.tag {
+  padding: 4px 11px; border-radius: 999px;
+  font-size: 12px;
+  background: var(--nl-accent-soft); color: var(--nl-handle);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55);
+}
+.tag.warm { background: var(--nl-amber-halo); color: var(--nl-ember); }
+
+.card {
+  margin-top: 34px;
+  padding: 24px 26px;
+  max-width: 380px;
+  border-radius: 14px;
+  background: var(--nl-surface);
+  border: 1px solid rgb(var(--nl-shadow-rgb) / .13);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(var(--nl-shadow-rgb) / .05);
+}
+.card .k { font-size: 11px; letter-spacing: .12em; color: var(--nl-fg-muted); }
+.card p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.7; }
+
+/* ─────────────────────────────────────────────
+   06 · 母题
+   ───────────────────────────────────────────── */
+.motifs {
+  display: flex; align-items: flex-end; gap: 34px;
+  margin-top: 52px; flex-wrap: wrap;
+}
+.motif { text-align: left; }
+.motif .p {
+  border-radius: 2px;
+  overflow: hidden; position: relative;
+  border: 1px solid var(--nl-glass-line);
+  background: linear-gradient(170deg, var(--nl-sky-pale), var(--nl-frost));
+  box-shadow: inset 0 0 18px -6px #fff;
+}
+.motif .p::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 55%;
+  background: radial-gradient(70% 100% at 50% 0%, rgb(255 255 255 / .62), transparent 78%);
+}
+.motif span {
+  display: block; margin-top: 10px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px; color: var(--nl-fg-muted);
+}
+
+.shot {
+  margin: 54px calc(var(--gutter) * -1) 0 0;
+  border-radius: 14px 0 0 14px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--nl-shadow-rgb) / .14);
+  border-right: 0;
+  box-shadow: 0 18px 50px -30px rgb(var(--nl-shadow-rgb) / .5);
+}
+.shot img { display: block; width: 100%; }
+
+/* ─────────────────────────────────────────────
+   页脚与细节
+   ───────────────────────────────────────────── */
+footer {
+  padding: 54px var(--gutter) 90px;
+  border-top: 1px solid rgb(var(--nl-shadow-rgb) / .10);
+  display: flex; justify-content: space-between;
+  font-size: 11.5px; color: var(--nl-fg-muted);
+  letter-spacing: .03em;
+}
+
+@media (max-width: 1080px) {
+  .mats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  :root { --gutter: 26px; }
+  .mats { grid-template-columns: 1fr; }
+  .num { display: none; }
+  .axis { display: none; }
+  h1 { font-size: clamp(2.2rem, 9vw, 3rem); }
+}
+

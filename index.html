@@ -1,446 +1,240 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>North Light · 暖底蓝透</title>
+<title>North Light · 北窗光</title>
+<meta name="description" content="一套来自一个具体房间的配色与界面语言。暖的房间里，一块透光的蓝。">
 <link rel="stylesheet" href="tokens/tokens.css">
-<style>
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-    font-size: 15px;
-    line-height: 1.72;
-    color: var(--nl-fg);
-    background: var(--nl-light-top), var(--nl-bg);
-    background-attachment: fixed;
-    transition: background-color .5s ease, color .5s ease;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
-  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
-
-  /* ---------- 顶栏 ---------- */
-  header {
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in oklab, var(--nl-bg) 78%, transparent);
-    backdrop-filter: blur(12px) saturate(105%);
-    -webkit-backdrop-filter: blur(12px) saturate(105%);
-    border-bottom: 1px solid rgb(var(--nl-shadow-rgb) / 0.10);
-  }
-  .bar {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 58px;
-  }
-  .brand { display: flex; align-items: baseline; gap: 10px; }
-  .brand b { font-size: 15px; letter-spacing: .01em; font-weight: 600; }
-  .brand span { font-size: 12px; color: var(--nl-fg-muted); letter-spacing: .06em; }
-  .toggle {
-    display: flex; gap: 2px; padding: 3px;
-    border-radius: 999px;
-    background: rgb(var(--nl-shadow-rgb) / 0.07);
-  }
-  .toggle button {
-    font: inherit; font-size: 12.5px;
-    border: 0; cursor: pointer;
-    padding: 5px 14px; border-radius: 999px;
-    background: transparent; color: var(--nl-fg-muted);
-    transition: .25s;
-  }
-  .toggle button[aria-pressed="true"] {
-    background: var(--nl-surface);
-    color: var(--nl-fg);
-    box-shadow: 0 1px 2px rgb(var(--nl-shadow-rgb) / 0.10);
-  }
-
-  /* ---------- hero ---------- */
-  .hero {
-    display: grid; grid-template-columns: 1fr 340px; gap: 64px;
-    align-items: center;
-    padding: 88px 0 76px;
-  }
-  .hero h1 {
-    font-size: 42px; line-height: 1.22; font-weight: 600;
-    margin: 0 0 20px; letter-spacing: -.015em;
-  }
-  .hero p { margin: 0 0 14px; color: var(--nl-fg-muted); max-width: 46ch; }
-  .hero .lede { color: var(--nl-fg); font-size: 16.5px; }
-  .eyebrow {
-    font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--nl-fg-muted); margin-bottom: 18px;
-  }
-  .meta { display: flex; gap: 22px; margin-top: 30px; font-size: 12.5px; color: var(--nl-fg-muted); }
-  .meta b { display: block; font-size: 15px; color: var(--nl-fg); font-weight: 600; letter-spacing: 0; }
-
-  /* 门：一块立着的白板，一条竖玻璃 */
-  .doorstage {
-    position: relative;
-    display: flex; justify-content: center; align-items: flex-end;
-    height: 420px;
-    border-radius: var(--nl-radius-lg);
-    background: radial-gradient(90% 70% at 50% 0%, var(--nl-amber-halo) 0%, transparent 62%), var(--nl-cream);
-    border: 1px solid rgb(var(--nl-shadow-rgb) / 0.12);
-    overflow: hidden;
-  }
-  .doorstage::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(60% 40% at 50% -4%, rgb(255 255 255 / .55), transparent 70%);
-  }
-  .door {
-    position: relative;
-    width: 168px; height: 372px;
-    border-radius: 3px 3px 0 0;
-    background: linear-gradient(178deg, #fffdf9 0%, var(--nl-surface) 62%, var(--nl-cream-shade) 100%);
-    border: 1px solid rgb(var(--nl-shadow-rgb) / 0.14);
-    border-bottom: 0;
-    box-shadow: 0 -1px 0 rgb(255 255 255 / .9) inset, 0 0 0 4px rgb(var(--nl-shadow-rgb) / .05);
-    display: flex; justify-content: center;
-    padding-top: 66px;
-  }
-  .door .pane {
-    width: 26px; height: 168px; border-radius: 2px;
-    background: linear-gradient(168deg, var(--nl-sky-pale), var(--nl-ice) 55%, var(--nl-frost));
-    border: 1px solid rgb(255 255 255 / .9);
-    box-shadow: 0 0 0 1px rgb(var(--nl-sky-deep) / .18), 0 1px 8px rgb(var(--nl-sky-deep) / .16);
-    position: relative; overflow: hidden;
-  }
-  .door .pane::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(100deg, transparent 34%, rgb(255 255 255 / .62) 48%, transparent 62%);
-  }
-  .door .handle {
-    position: absolute; right: 22px; top: 176px;
-    width: 44px; height: 7px; border-radius: 4px;
-    background: linear-gradient(180deg, #3a7292, var(--nl-handle) 55%, #1a4359);
-    box-shadow: 0 1px 2px rgb(var(--nl-shadow-rgb) / .35), inset 0 1px 0 rgb(255 255 255 / .3);
-  }
-  .door .handle::after {
-    content: ""; position: absolute; right: -3px; top: -2px;
-    width: 11px; height: 11px; border-radius: 50%;
-    background: var(--nl-handle);
-  }
-
-  /* ---------- 章节 ---------- */
-  section { padding: 62px 0; border-top: 1px solid rgb(var(--nl-shadow-rgb) / 0.10); }
-  h2 {
-    font-size: 25px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em;
-  }
-  .sub { color: var(--nl-fg-muted); margin: 0 0 34px; max-width: 62ch; }
-
-  /* ---------- 色板 ---------- */
-  .palgroup { margin-bottom: 34px; }
-  .palgroup > h3 {
-    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--nl-fg-muted); font-weight: 600; margin: 0 0 12px;
-  }
-  .palrow {
-    display: grid; grid-template-columns: 44px 1.15fr .85fr .6fr 2.1fr;
-    gap: 16px; align-items: center;
-    padding: 9px 12px; border-radius: 8px;
-    border-bottom: 1px solid rgb(var(--nl-shadow-rgb) / .08);
-  }
-  .palrow:hover { background: rgb(var(--nl-shadow-rgb) / .045); }
-  .sw {
-    width: 44px; height: 44px; border-radius: 9px;
-    box-shadow: inset 0 0 0 1px rgb(var(--nl-shadow-rgb) / .14), 0 1px 3px rgb(var(--nl-shadow-rgb) / .10);
-  }
-  .palname { font-weight: 500; }
-  .palhex { font-size: 12.5px; color: var(--nl-fg-muted); }
-  .pchroma { font-size: 12.5px; color: var(--nl-fg-muted); }
-  .paluse { font-size: 13px; color: var(--nl-fg-muted); }
-
-  /* ---------- 材质 ---------- */
-  .mats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .mat {
-    border-radius: var(--nl-radius-lg); overflow: hidden;
-    border: 1px solid rgb(var(--nl-shadow-rgb) / .12);
-    background: var(--nl-bg-sunken);
-  }
-  .mat .demo { height: 140px; position: relative; overflow: hidden; }
-  .mat .body { padding: 16px 18px 18px; }
-  .mat h4 { margin: 0 0 3px; font-size: 15px; font-weight: 600; }
-  .mat .role { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--nl-fg-muted); margin-bottom: 10px; }
-  .mat code {
-    display: block; font-size: 12px; line-height: 1.6;
-    color: var(--nl-fg-muted);
-    background: rgb(var(--nl-shadow-rgb) / .06);
-    padding: 9px 11px; border-radius: 7px; white-space: pre-wrap;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-
-  /* 材质样张 */
-  .d-surface { background: var(--nl-light-top), var(--nl-bg); }
-  .d-surface::after {
-    content: "没有边界"; position: absolute; left: 18px; bottom: 14px;
-    font-size: 12px; color: var(--nl-fg-muted);
-  }
-  .d-object { background: var(--nl-bg-sunken); display: grid; place-items: center; }
-  .d-object .o {
-    width: 132px; height: 84px; border-radius: 4px;
-    background: var(--nl-surface);
-    border: 1px solid rgb(var(--nl-shadow-rgb) / .16);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .72), 0 1px 2px rgb(var(--nl-shadow-rgb) / .06);
-  }
-  .d-opening {
-    background: linear-gradient(150deg, var(--nl-amber) 0%, var(--nl-wood) 48%, var(--nl-sky) 100%);
-    display: grid; place-items: center;
-  }
-  .d-opening .g {
-    width: 156px; height: 74px; border-radius: 8px;
-    background: rgb(255 255 255 / .30);
-    backdrop-filter: blur(14px) saturate(108%);
-    -webkit-backdrop-filter: blur(14px) saturate(108%);
-    border: 1px solid rgb(255 255 255 / .85);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2), 0 2px 14px rgb(var(--nl-shadow-rgb) / .12);
-  }
-  .d-accent { background: var(--nl-bg-sunken); display: grid; place-items: center; }
-  .d-accent .a {
-    width: 96px; height: 14px; border-radius: 7px;
-    background: linear-gradient(180deg, #3a7292, var(--nl-handle) 55%, #1a4359);
-    box-shadow: 0 2px 10px rgb(var(--nl-accent) / .30), inset 0 1px 0 rgb(255 255 255 / .3);
-  }
-
-  /* ---------- 组件 ---------- */
-  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .btn {
-    font: inherit; font-size: 14px; cursor: pointer;
-    border: 0; border-radius: 8px; padding: 9px 18px;
-    background: var(--nl-accent); color: #fff;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 2px 10px rgb(var(--nl-accent) / .26);
-  }
-  .btn.ghost {
-    background: var(--nl-surface); color: var(--nl-fg);
-    border: 1px solid rgb(var(--nl-shadow-rgb) / .14);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 1px 2px rgb(var(--nl-shadow-rgb) / .05);
-  }
-  .btn.warm {
-    background: var(--nl-amber); color: var(--nl-fg);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 2px 12px rgb(var(--nl-amber) / .38);
-  }
-  .inp {
-    font: inherit; font-size: 14px;
-    background: var(--nl-surface);
-    border: 1px solid rgb(var(--nl-shadow-rgb) / .16);
-    border-radius: 8px; padding: 9px 13px; color: var(--nl-fg);
-    outline: 2px solid transparent; outline-offset: 1px;
-    min-width: 240px;
-  }
-  .inp:focus { outline-color: var(--nl-focus); }
-  .tag {
-    display: inline-block; font-size: 12.5px; padding: 3px 11px; border-radius: 999px;
-    background: var(--nl-accent-soft); color: var(--nl-fg);
-    border: 1px solid rgb(var(--nl-shadow-rgb) / .10);
-  }
-  .card {
-    background: var(--nl-surface);
-    border: 1px solid rgb(var(--nl-shadow-rgb) / .13);
-    border-radius: var(--nl-radius-lg);
-    padding: 20px 22px;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .72), 0 1px 2px rgb(var(--nl-shadow-rgb) / .05);
-    max-width: 340px;
-  }
-  .card h5 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
-  .card p { margin: 0; font-size: 13.5px; color: var(--nl-fg-muted); }
-
-  /* ---------- 母题 ---------- */
-  .motifs { display: flex; align-items: flex-end; gap: 40px; padding: 8px 4px 4px; }
-  .motif { text-align: center; }
-  .motif .p { border-radius: 2px; background: linear-gradient(168deg, var(--nl-sky-pale), var(--nl-ice) 55%, var(--nl-frost)); border: 1px solid rgb(255 255 255 / .9); box-shadow: 0 0 0 1px rgb(var(--nl-sky-deep) / .16); }
-  .motif .cap { font-size: 12px; color: var(--nl-fg-muted); margin-top: 10px; }
-
-  footer {
-    padding: 44px 0 64px; border-top: 1px solid rgb(var(--nl-shadow-rgb) / .10);
-    font-size: 12.5px; color: var(--nl-fg-muted);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-  }
-  a { color: var(--nl-accent); text-decoration: none; border-bottom: 1px solid rgb(var(--nl-accent) / .3); }
-
-  @media (max-width: 860px) {
-    .wrap { padding: 0 22px; }
-    .hero { grid-template-columns: 1fr; gap: 40px; padding: 56px 0 48px; }
-    .hero h1 { font-size: 32px; }
-    .doorstage { height: 340px; }
-    .door { height: 300px; width: 140px; }
-    .mats { grid-template-columns: 1fr; }
-    .palrow { grid-template-columns: 40px 1fr .8fr; row-gap: 2px; }
-    .pchroma, .paluse { display: none; }
-  }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap bar">
-    <div class="brand">
-      <b>North Light</b>
-      <span class="mono">v0.7</span>
-    </div>
-    <div class="toggle" role="group" aria-label="模式">
-      <button id="m-lamp" aria-pressed="true">灯下</button>
-      <button id="m-day" aria-pressed="false">白天</button>
-    </div>
+<!-- 一道竖着的磨砂玻璃，固定在右侧。内容从它后面滚过去。 -->
+<div class="pane" aria-hidden="true"></div>
+<div class="axis" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="brand">North Light <span class="v">v0.8</span></div>
+  <div class="switch">
+    <button id="bLamp" aria-pressed="true">灯下</button>
+    <button id="bDay" aria-pressed="false">白天</button>
   </div>
 </header>
 
-<main class="wrap">
+<main class="page">
 
-  <div class="hero">
-    <div>
-      <div class="eyebrow">北窗光 · 北京，二环，00 年代</div>
-      <h1>暖的房间里，<br>一块透光的蓝。</h1>
-      <p class="lede">冬天洗澡，厕所里开着暖灯，门外是朝北的客厅。隔着门上那条磨砂玻璃，能看见外面冷白的光。</p>
-      <p>这套配色把那间屋子的光，做成了一套能用的东西：一个暖的底，和一处冷的透。</p>
-      <div class="meta">
-        <div><b>0.145</b>底色彩度</div>
-        <div><b>0.199</b>透光蓝彩度</div>
-        <div><b>6.5 : 1</b>玻璃竖长比</div>
-        <div><b>10.9 : 1</b>正文对比度</div>
-      </div>
-    </div>
-    <div class="doorstage">
-      <div class="door">
-        <div class="pane"></div>
-        <div class="handle"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= 配色 ================= -->
-  <section>
-    <h2>配色表</h2>
-    <p class="sub">暖轴与冷轴不是对立的两种颜色，是两种光。冷轴再分成两组：一组是光，只透；一组是墨，只写。实测两者彩度相差 5 倍，混用会同时毁掉两边。</p>
-
-    <div class="palgroup">
-      <h3>暖轴 · 环境</h3>
-      <div class="palrow"><div class="sw" style="background:#FDFAF4"></div><div class="palname">pearl</div><div class="palhex mono">#FDFAF4</div><div class="pchroma mono">0.036</div><div class="paluse">受光最亮的面、卡片</div></div>
-      <div class="palrow"><div class="sw" style="background:#F8EDD4"></div><div class="palname">cream</div><div class="palhex mono">#F8EDD4</div><div class="pchroma mono">0.145</div><div class="paluse">米色墙面 · 灯下模式的底</div></div>
-      <div class="palrow"><div class="sw" style="background:#EBDCC0"></div><div class="palname">cream-shade</div><div class="palhex mono">#EBDCC0</div><div class="pchroma mono">0.183</div><div class="paluse">暖光的暗部、下沉区域</div></div>
-      <div class="palrow"><div class="sw" style="background:#DCCBB3"></div><div class="palname">sand</div><div class="palhex mono">#DCCBB3</div><div class="pchroma mono">0.186</div><div class="paluse">分隔线、边框</div></div>
-      <div class="palrow"><div class="sw" style="background:#FFC97E"></div><div class="palname">amber</div><div class="palhex mono">#FFC97E</div><div class="pchroma mono">0.506</div><div class="paluse">灯芯 · 2200K 取暖灯</div></div>
-      <div class="palrow"><div class="sw" style="background:#FFE3B8"></div><div class="palname">amber-halo</div><div class="palhex mono">#FFE3B8</div><div class="pchroma mono">0.278</div><div class="paluse">灯晕 · 大面积的暖</div></div>
-      <div class="palrow"><div class="sw" style="background:#95591B"></div><div class="palname">ember</div><div class="palhex mono">#95591B</div><div class="pchroma mono">0.804</div><div class="paluse">暖色当文字时用它</div></div>
-      <div class="palrow"><div class="sw" style="background:#D9C3A0"></div><div class="palname">wood</div><div class="palhex mono">#D9C3A0</div><div class="pchroma mono">0.263</div><div class="paluse">浅色实木地板</div></div>
-      <div class="palrow"><div class="sw" style="background:#3A3128"></div><div class="palname">bark</div><div class="palhex mono">#3A3128</div><div class="pchroma mono">0.310</div><div class="paluse">暖黑 · 正文</div></div>
-    </div>
-
-    <div class="palgroup">
-      <h3>景观蓝 · 只做透光</h3>
-      <div class="palrow"><div class="sw" style="background:#E3EEF5"></div><div class="palname">frost</div><div class="palhex mono">#E3EEF5</div><div class="pchroma mono">0.073</div><div class="paluse">玻璃本体</div></div>
-      <div class="palrow"><div class="sw" style="background:#CEDFE9"></div><div class="palname">ice</div><div class="palhex mono">#CEDFE9</div><div class="pchroma mono">0.116</div><div class="paluse">玻璃边缘、选中底色</div></div>
-      <div class="palrow"><div class="sw" style="background:#B4C9D8"></div><div class="palname">sky-pale</div><div class="palhex mono">#B4C9D8</div><div class="pchroma mono">0.167</div><div class="paluse">低空弥散</div></div>
-      <div class="palrow"><div class="sw" style="background:#9DB4C4"></div><div class="palname">sky</div><div class="palhex mono">#9DB4C4</div><div class="pchroma mono">0.199</div><div class="paluse">玻璃后面那块蓝</div></div>
-      <div class="palrow"><div class="sw" style="background:#7E9CB0"></div><div class="palname">sky-deep</div><div class="palhex mono">#7E9CB0</div><div class="pchroma mono">0.284</div><div class="paluse">渐变远端</div></div>
-      <div class="palrow"><div class="sw" style="background:#8FB8D4"></div><div class="palname">glass-blue</div><div class="palhex mono">#8FB8D4</div><div class="pchroma mono">0.325</div><div class="paluse">风格版专用，拟真不要用</div></div>
-    </div>
-
-    <div class="palgroup">
-      <h3>墨水蓝 · 只做辨认</h3>
-      <div class="palrow"><div class="sw" style="background:#356B87"></div><div class="palname">ink-blue</div><div class="palhex mono">#356B87</div><div class="pchroma mono">0.607</div><div class="paluse">链接、主按钮 · 5.01:1</div></div>
-      <div class="palrow"><div class="sw" style="background:#24566F"></div><div class="palname">handle</div><div class="palhex mono">#24566F</div><div class="pchroma mono">0.676</div><div class="paluse">把手 · 唯一允许的实心蓝</div></div>
+  <!-- ═══════════ 01 ═══════════ -->
+  <section class="hero">
+    <span class="num">01</span>
+    <p class="eyebrow">北窗光 · 北京二环 · 00 年代</p>
+    <h1>暖的房间里，<br>一块<em>透光</em>的蓝。</h1>
+    <p class="lead">
+      冬天洗澡，厕所里开着暖灯，门外是朝北的客厅。隔着门上那条磨砂玻璃，
+      能看见外面冷白的光。
+    </p>
+    <p class="lead">
+      这套配色把那个房间的光，做成了一套能用的东西：一个暖的底，和一处冷的透。
+    </p>
+    <div class="meta">
+      <div><b>0.145</b><span>底的彩度</span></div>
+      <div><b>0.199</b><span>透光的彩度</span></div>
+      <div><b>1 : 6.5</b><span>玻璃的长宽比</span></div>
+      <div><b>10.9 : 1</b><span>正文对比度</span></div>
     </div>
   </section>
 
-  <!-- ================= 材质 ================= -->
+  <!-- ═══════════ 02 ═══════════ -->
   <section>
+    <span class="num">02</span>
+    <h2>暖与冷不是两种颜色，是两种光。</h2>
+    <p class="note">
+      左边是墙，右边是玻璃。这条色带从玻璃后面穿过去，被它糊掉、染冷——
+      整个系统只有一种「冷」，就是这种隔着东西看到的冷。
+    </p>
+    <div class="band" aria-hidden="true"></div>
+  </section>
+
+  <!-- ═══════════ 03 ═══════════ -->
+  <section id="palette">
+    <span class="num">03</span>
+    <h2>配色</h2>
+    <p class="note">
+      暖轴与冷轴不是对立的两组颜色，是两种光。冷轴再分成两组：
+      一组是「光」，只透；一组是「墨」，只写。实测两者彩度相差 5 倍，混用会同时毁掉两边。
+    </p>
+    <div id="rails"></div>
+  </section>
+
+  <!-- ═══════════ 04 ═══════════ -->
+  <section>
+    <span class="num">04</span>
     <h2>材质</h2>
-    <p class="sub">配色表单独存在会变成平涂。让颜色变成「面」的是材质。这个房间只提供四种表面行为，加更多就是错的。<br>
-    层级不靠「浮起来」，靠「是不是墙的一部分」——因为门是嵌在门框里的，没有东西浮在墙前面。</p>
+    <p class="note">
+      配色表单独存在会变成平涂。让颜色变成「面」的是材质。
+      这个房间只提供四种表面行为，加更多就是错的。
+      <br>层级不靠「浮起来」，靠「是不是墙的一部分」——门是嵌在门框里的，这个房间里没有东西浮在墙前面。
+    </p>
 
     <div class="mats">
       <div class="mat">
         <div class="demo d-surface"></div>
-        <div class="body">
-          <div class="role">① 表面</div>
-          <h4>乳胶漆墙</h4>
-          <code>全漫反射，没有边界
-background: --nl-light-top, --nl-bg
-不要加 border</code>
+        <div class="cap">
+          <div class="idx">① 表面</div>
+          <h3>墙</h3>
+          <div class="rule">
+            <b>没有边界。</b>平涂加一层从上方来的冷光。一旦给它加边框，它就变成物件了。
+          </div>
         </div>
       </div>
+
       <div class="mat">
-        <div class="demo d-object"><div class="o"></div></div>
-        <div class="body">
-          <div class="role">② 物件</div>
-          <h4>白色混油门</h4>
-          <code>嵌在墙里：一圈暗缝 + 上沿反光
-border: 1px solid shadow/13%
-inset 0 1px 0 white/72%</code>
+        <div class="demo d-object"><div class="door"></div></div>
+        <div class="cap">
+          <div class="idx">② 物件</div>
+          <h3>门</h3>
+          <div class="rule">
+            <b>嵌进去，不是浮起来。</b>一圈暗缝加上沿一道极弱反光。不要无边框配大投影。
+          </div>
         </div>
       </div>
+
       <div class="mat">
-        <div class="demo d-opening"><div class="g"></div></div>
-        <div class="body">
-          <div class="role">③ 开口</div>
-          <h4>磨砂玻璃</h4>
-          <code>比周围亮，不是比周围暗
-半透明底 + blur(14px) + 亮边
-三件套缺一不可</code>
+        <div class="demo d-opening"><div class="sheet"></div></div>
+        <div class="cap">
+          <div class="idx">③ 开口</div>
+          <h3>玻璃</h3>
+          <div class="rule">
+            <b>必须比周围亮。</b>半透明底、背后模糊、一道亮边，三件缺一不可。后面必须有东西可透。
+          </div>
         </div>
       </div>
+
       <div class="mat">
-        <div class="demo d-accent"><div class="a"></div></div>
-        <div class="body">
-          <div class="role">④ 焦点</div>
-          <h4>亚克力把手</h4>
-          <code>唯一的实心饱和色
-单屏面积 ≤ 2%，同屏只出现一处
-永远不做背景</code>
+        <div class="demo d-accent"><div class="knob"></div></div>
+        <div class="cap">
+          <div class="idx">④ 焦点</div>
+          <h3>把手</h3>
+          <div class="rule">
+            <b>面积上限 2%。</b>全系统唯一允许的饱和实心色。一放大，就变成一块塑料。
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 组件 ================= -->
+  <!-- ═══════════ 05 ═══════════ -->
   <section>
+    <span class="num">05</span>
     <h2>组件</h2>
-    <p class="sub">先只有这几个。够用了再长，不够用不加。</p>
-    <div class="row" style="margin-bottom:26px">
-      <button class="btn">主按钮</button>
-      <button class="btn ghost">次按钮</button>
-      <button class="btn warm">暖动作</button>
-      <input class="inp" placeholder="输入点什么">
-      <span class="tag">标签</span>
+    <p class="note">先只有这几个。够用了，长出头之前不加。</p>
+    <div class="lib">
+      <button class="btn btn-solid">主操作</button>
+      <button class="btn btn-glow">暖动作</button>
+      <button class="btn btn-outline">次操作</button>
+      <div class="field"><span class="caret">›</span>输入点什么</div>
+      <span class="tag">冷标签</span>
+      <span class="tag warm">暖标签</span>
     </div>
     <div class="card">
-      <h5>一张卡片</h5>
-      <p>它是嵌在墙里的，不是浮在墙上的。所以投影很小，边界很轻，暗缝比阴影重要。</p>
+      <div class="k">物件 · 卡片</div>
+      <p>它是一块嵌在墙里的东西。所以它有一圈暗缝，而不是一片投影。</p>
     </div>
   </section>
 
-  <!-- ================= 母题 ================= -->
+  <!-- ═══════════ 06 ═══════════ -->
   <section>
+    <span class="num">06</span>
     <h2>母题</h2>
-    <p class="sub">门上那块玻璃是 1 : 6.5 的竖条。它出现在所有地方，从 favicon 到空状态。</p>
+    <p class="note">
+      门上的玻璃是 1 : 5.5 的竖条。它出现在所有地方：favicon 里、导航里、加载态里。
+      页面上那道固定的玻璃，宽度就是视口高除以 6——同一个比例。
+    </p>
     <div class="motifs">
-      <div class="motif"><div class="p" style="width:8px;height:52px"></div><div class="cap">icon</div></div>
-      <div class="motif"><div class="p" style="width:14px;height:91px"></div><div class="cap">badge</div></div>
-      <div class="motif"><div class="p" style="width:26px;height:169px"></div><div class="cap">门玻璃</div></div>
-      <div class="motif"><div class="p" style="width:46px;height:299px"></div><div class="cap">hero</div></div>
+      <div class="motif"><div class="p" style="width:16px;height:88px"></div><span>16 × 88</span></div>
+      <div class="motif"><div class="p" style="width:34px;height:187px"></div><span>34 × 187</span></div>
+      <div class="motif"><div class="p" style="width:62px;height:341px"></div><span>62 × 341</span></div>
+      <div class="motif"><div class="p" style="width:108px;height:594px"></div><span>108 × 594</span></div>
     </div>
+    <div class="shot"><img src="docs/img/style-door.jpg" alt="风格版渲染：暖墙上一扇白门，中间一道淡蓝竖玻璃"></div>
   </section>
 
-  <footer>
-    <div>North Light · 一套来自一个具体房间的配色与界面语言</div>
-    <div class="mono">tok v0.7 · MIT</div>
-  </footer>
 </main>
 
+<footer>
+  <span>North Light — 一套来自一个具体房间的配色与界面语言</span>
+  <span>MIT</span>
+</footer>
+
 <script>
-  const html = document.documentElement;
-  const bLamp = document.getElementById('m-lamp');
-  const bDay = document.getElementById('m-day');
-  function setMode(m) {
-    if (m === 'day') html.dataset.mode = 'day';
-    else delete html.dataset.mode;
-    bLamp.setAttribute('aria-pressed', m !== 'day');
-    bDay.setAttribute('aria-pressed', m === 'day');
-  }
-  bLamp.onclick = () => setMode('lamp');
-  bDay.onclick = () => setMode('day');
-  if (location.hash === '#day') setMode('day');
+const PALETTE = {
+  warm: [
+    ["pearl", "#fdfaf4", "受光最亮的面"],
+    ["cream", "#f8edd4", "米色墙 · 灯下底"],
+    ["cream-shade", "#ebdcc0", "暖光的暗部"],
+    ["sand", "#dccbb3", "分隔线"],
+    ["amber", "#ffc97e", "2200K 灯芯"],
+    ["amber-halo", "#ffe3b8", "灯晕 · 大面积的暖"],
+    ["ember", "#95591b", "暖色当文字"],
+    ["wood", "#d9c3a0", "实木地板"],
+    ["bark", "#3a3128", "暖黑 · 正文"],
+  ],
+  view: [
+    ["frost", "#e3eef5", "玻璃本体"],
+    ["ice", "#cedfe9", "玻璃边缘"],
+    ["sky-pale", "#b4c9d8", "低空弥散"],
+    ["sky", "#9db4c4", "玻璃后面那块蓝"],
+    ["sky-deep", "#7e9cb0", "渐变远端"],
+    ["glass-blue", "#8fb8d4", "风格版专用"],
+  ],
+  ink: [
+    ["ink-blue", "#356b87", "链接 · 主按钮"],
+    ["handle", "#24566f", "把手 · 唯一实心蓝"],
+  ],
+};
+
+const LABEL = {
+  warm: ["暖轴 · 环境", "彩度 0.03–0.80，B−R 全为负"],
+  view: ["景观蓝 · 只做透光", "彩度 ≤ 0.33"],
+  ink: ["墨水蓝 · 只做辨认", "彩度 ≥ 0.60"],
+};
+
+function railHTML(key) {
+  const [title, sub] = LABEL[key];
+  const chips = PALETTE[key].map(([n, h, u]) => `
+    <div class="chip">
+      <div class="fill" style="background:${h}"></div>
+      <div class="cname">${n}</div>
+      <div class="chex">${h.toUpperCase()}</div>
+      <div class="cuse">${u}</div>
+    </div>`).join("");
+  return `<div class="rail">
+      <div class="rail-head">${title} <i>${sub}</i></div>
+      <div class="chips">${chips}</div>
+    </div>`;
+}
+
+document.getElementById("rails").innerHTML =
+  railHTML("warm") + railHTML("view") + railHTML("ink");
+
+const bLamp = document.getElementById("bLamp");
+const bDay = document.getElementById("bDay");
+
+function setMode(m) {
+  if (m === "day") document.documentElement.dataset.mode = "day";
+  else delete document.documentElement.dataset.mode;
+  bLamp.setAttribute("aria-pressed", String(m !== "day"));
+  bDay.setAttribute("aria-pressed", String(m === "day"));
+}
+bLamp.onclick = () => setMode("lamp");
+bDay.onclick = () => setMode("day");
+if (location.hash === "#day") setMode("day");
+
+const bar = document.getElementById("topbar");
+addEventListener("scroll", () => {
+  bar.classList.toggle("solid", scrollY > 24);
+}, { passive: true });
 </script>
+
 </body>
 </html>
-

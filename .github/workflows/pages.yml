@@ -23,8 +23,10 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _dist
-          cp index.html _dist/
+          cp index.html site.css _dist/
           cp -r tokens _dist/
+          mkdir -p _dist/docs
+          cp -r docs/img _dist/docs/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _dist
